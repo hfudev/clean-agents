@@ -31,6 +31,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `opencode`    | OpenCode           | `open-code`, `opencode-ai`                | OpenCode terminal coding agent                          |
 | `orca`        | Orca               | `orca-ide`, `orca-dev`                    | [Orca](https://orca.dev/) Agent Development Environment |
 | `qwen-code` | Qwen Code | `qwen`, `qwen-cli` | Alibaba Qwen Code terminal coding agent |
+| `vibe` | Mistral Vibe | `mistral-vibe`, `vibe-cli` | Mistral AI Vibe terminal coding agent |
 | `windsurf`    | Windsurf           | `codeium`, `codeium-windsurf`             | Windsurf (formerly Codeium) AI IDE                      |
 
 Run `clean-agents list` to see all built-in and custom rules loaded on your machine.
