@@ -19,6 +19,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | ------------- | ------------------ | ----------------------------------------- | ------------------------------------------------------- |
 | `aider`       | Aider              | `aider-chat`                              | Aider AI pair programming CLI                           |
 | `amp` | Amp | `ampcode`, `sourcegraph-amp` | Sourcegraph Amp CLI coding agent (incl. legacy `@sourcegraph/amp`) |
+| `antigravity` | Antigravity | `agy`, `google-antigravity` | Google Antigravity AI IDE and `agy` CLI agent |
 | `auggie` | Auggie | `augment`, `augment-cli` | Augment Code Auggie CLI coding agent |
 | `claude-code` | Claude Code        | `claude`, `cc`                            | Anthropic Claude Code CLI agent                         |
 | `cline` | Cline CLI | `cline-cli` | Cline autonomous coding agent CLI |
