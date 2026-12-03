@@ -36,6 +36,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `kimi-cli` | Kimi Code CLI | `kimi`, `kimi-code` | Moonshot AI Kimi Code CLI agent (incl. legacy `kimi-cli`) |
 | `kiro` | Kiro | `kiro-ide`, `aws-kiro` | AWS Kiro AI IDE |
 | `kiro-cli` | Kiro CLI | `amazon-q`, `q-cli`, `amazon-q-cli` | AWS Kiro CLI agent (incl. legacy Amazon Q Developer CLI) |
+| `openclaw` | OpenClaw | `clawdbot`, `moltbot` | OpenClaw personal & coding AI agent (incl. legacy Clawdbot/Moltbot) |
 | `opencode`    | OpenCode           | `open-code`, `opencode-ai`                | OpenCode terminal coding agent                          |
 | `openhands` | OpenHands | `opendevin`, `openhands-cli` | OpenHands AI software development agent CLI (formerly OpenDevin) |
 | `orca`        | Orca               | `orca-ide`, `orca-dev`                    | [Orca](https://orca.dev/) Agent Development Environment |
