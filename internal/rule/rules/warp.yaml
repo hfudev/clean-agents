@@ -1,0 +1,59 @@
+id: warp
+name: Warp
+aliases:
+  - warp-terminal
+  - warp-preview
+description: Warp Agentic Development Environment and AI terminal
+packages:
+  - manager: brew-cask
+    name: warp
+  - manager: brew-cask
+    name: warp@preview
+  - manager: app
+    name: "/Applications/Warp.app"
+  - manager: app
+    name: "/Applications/WarpPreview.app"
+paths:
+  - path: "~/Library/Caches/dev.warp.Warp-Stable*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Caches/dev.warp.Warp-Preview*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/warp.log*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/dev.warp.Warp-Stable.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/.cache/warp-terminal"
+    tier: cache
+    os: [linux]
+  - path: "~/Library/Application Support/dev.warp.Warp-Stable"
+    tier: data
+    os: [darwin]
+  - path: "~/Library/Application Support/dev.warp.Warp-Preview"
+    tier: data
+    os: [darwin]
+  - path: "~/.local/state/warp-terminal"
+    tier: data
+    os: [linux]
+  - path: "~/Library/Preferences/dev.warp.Warp-Stable.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/Library/Preferences/dev.warp.Warp-Preview.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.config/warp-terminal"
+    tier: config
+    os: [linux]
+  - path: "~/.warp"
+    tier: config
+  - path: "~/.warp-preview"
+    tier: config
+shell_patterns:
+  - "WARP_IS_LOCAL_SHELL_SESSION"
+  - "/Applications/Warp.app"
+process_names:
+  - Warp
+  - WarpPreview

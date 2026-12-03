@@ -50,6 +50,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `trae` | Trae | `trae-ide`, `trae-cn` | ByteDance Trae AI IDE (international and China editions) |
 | `vibe` | Mistral Vibe | `mistral-vibe`, `vibe-cli` | Mistral AI Vibe terminal coding agent |
 | `void` | Void | `void-editor`, `void-ide` | Void open-source AI code editor |
+| `warp` | Warp | `warp-terminal`, `warp-preview` | Warp Agentic Development Environment and AI terminal |
 | `windsurf`    | Windsurf           | `codeium`, `codeium-windsurf`             | Windsurf (formerly Codeium) AI IDE                      |
 | `zed` | Zed | `zed-editor`, `zed-ide` | Zed code editor with built-in AI coding agent |
 
