@@ -19,6 +19,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | ------------- | ------------------ | ----------------------------------------- | ------------------------------------------------------- |
 | `aider`       | Aider              | `aider-chat`                              | Aider AI pair programming CLI                           |
 | `amp` | Amp | `ampcode`, `sourcegraph-amp` | Sourcegraph Amp CLI coding agent (incl. legacy `@sourcegraph/amp`) |
+| `auggie` | Auggie | `augment`, `augment-cli` | Augment Code Auggie CLI coding agent |
 | `claude-code` | Claude Code        | `claude`, `cc`                            | Anthropic Claude Code CLI agent                         |
 | `codex`       | OpenAI Codex CLI   | `openai-codex`, `codex-cli`               | OpenAI Codex terminal coding agent                      |
 | `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` | GitHub Copilot CLI (incl. legacy `gh-copilot`)          |

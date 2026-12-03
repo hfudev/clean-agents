@@ -1,0 +1,36 @@
+id: auggie
+name: Auggie
+aliases:
+  - augment
+  - augment-cli
+description: Augment Code Auggie CLI coding agent
+packages:
+  - manager: npm
+    name: "@augmentcode/auggie"
+  - manager: pnpm
+    name: "@augmentcode/auggie"
+  - manager: bun
+    name: "@augmentcode/auggie"
+  - manager: binary
+    name: "~/.local/bin/auggie"
+paths:
+  - path: "~/.augment/logs"
+    tier: cache
+  - path: "~/.augment/cache"
+    tier: cache
+  - path: "~/.cache/augment"
+    tier: cache
+  - path: "~/.augment/session.json"
+    tier: data
+  - path: "~/.augment/sessions"
+    tier: data
+  - path: "~/.augment/settings.json"
+    tier: config
+  - path: "~/.augment"
+    tier: config
+shell_patterns:
+  - "AUGMENT_SESSION_AUTH"
+  - "AUGMENT_API_TOKEN"
+  - "auggie"
+process_names:
+  - auggie
