@@ -1,0 +1,59 @@
+id: kiro
+name: Kiro
+aliases:
+  - kiro-ide
+  - aws-kiro
+description: AWS Kiro AI IDE
+packages:
+  - manager: brew-cask
+    name: kiro
+  - manager: app
+    name: "/Applications/Kiro.app"
+  - manager: binary
+    name: "/usr/local/bin/kiro"
+paths:
+  - path: "~/Library/Caches/dev.kiro.desktop*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Kiro"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/dev.kiro.desktop.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Kiro/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Kiro/CachedData"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Kiro/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Kiro/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Kiro/logs"
+    tier: cache
+    os: [darwin]
+  - path: "~/.cache/Kiro"
+    tier: cache
+    os: [linux]
+  - path: "~/Library/Application Support/Kiro"
+    tier: data
+    os: [darwin]
+  - path: "~/.local/share/Kiro"
+    tier: data
+    os: [linux]
+  - path: "~/Library/Preferences/dev.kiro.desktop.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.config/Kiro"
+    tier: config
+    os: [linux]
+  - path: "~/.kiro"
+    tier: config
+shell_patterns:
+  - "/Applications/Kiro.app"
+process_names:
+  - Kiro

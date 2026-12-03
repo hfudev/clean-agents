@@ -34,6 +34,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `herdr`       | Herdr              | `herdr-app`, `herdr-dev`                  | [Herdr](https://herdr.dev/) terminal agent workspace    |
 | `kilocode` | Kilo Code CLI | `kilo`, `kilo-cli` | Kilo Code terminal coding agent CLI |
 | `kimi-cli` | Kimi Code CLI | `kimi`, `kimi-code` | Moonshot AI Kimi Code CLI agent (incl. legacy `kimi-cli`) |
+| `kiro` | Kiro | `kiro-ide`, `aws-kiro` | AWS Kiro AI IDE |
 | `kiro-cli` | Kiro CLI | `amazon-q`, `q-cli`, `amazon-q-cli` | AWS Kiro CLI agent (incl. legacy Amazon Q Developer CLI) |
 | `opencode`    | OpenCode           | `open-code`, `opencode-ai`                | OpenCode terminal coding agent                          |
 | `openhands` | OpenHands | `opendevin`, `openhands-cli` | OpenHands AI software development agent CLI (formerly OpenDevin) |
