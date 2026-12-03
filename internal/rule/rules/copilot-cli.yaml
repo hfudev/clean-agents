@@ -1,0 +1,78 @@
+id: copilot-cli
+name: GitHub Copilot CLI
+aliases:
+  - copilot
+  - github-copilot
+  - gh-copilot
+description: GitHub Copilot CLI agent (including legacy gh-copilot and @githubnext packages)
+packages:
+  - manager: brew-cask
+    name: copilot-cli
+  - manager: brew
+    name: copilot-cli
+  - manager: npm
+    name: "@github/copilot"
+  - manager: pnpm
+    name: "@github/copilot"
+  - manager: bun
+    name: "@github/copilot"
+  - manager: npm
+    name: "@githubnext/github-copilot-cli"
+    legacy: true
+    note: legacy GitHub Next Copilot CLI npm package
+  - manager: binary
+    name: "~/.local/bin/copilot"
+  - manager: binary
+    name: "/usr/local/bin/copilot"
+paths:
+  - path: "~/.copilot/logs"
+    tier: cache
+  - path: "~/.copilot/pkg"
+    tier: cache
+    note: downloaded runtime/binary package cache
+  - path: "~/.copilot/repo-metadata-cache.db*"
+    tier: cache
+  - path: "~/.copilot/vscode.session.metadata.cache.json"
+    tier: cache
+  - path: "~/.cache/copilot"
+    tier: cache
+  - path: "~/.cache/gh-copilot"
+    tier: cache
+    legacy: true
+    note: legacy gh-copilot cache directory
+  - path: "~/.copilot/session-state"
+    tier: data
+  - path: "~/.copilot/session-store.db*"
+    tier: data
+  - path: "~/.copilot/data.db*"
+    tier: data
+  - path: "~/.copilot/command-history-state.json"
+    tier: data
+  - path: "~/.copilot/sidebar-sessions-state"
+    tier: data
+  - path: "~/.local/share/gh/extensions/gh-copilot"
+    tier: data
+    legacy: true
+    note: legacy gh CLI extension
+  - path: "~/.copilot/config.json"
+    tier: config
+  - path: "~/.copilot/settings.json"
+    tier: config
+  - path: "~/.copilot/mcp-config.json"
+    tier: config
+  - path: "~/.copilot/providers.json"
+    tier: config
+  - path: "~/.copilot/copilot-instructions.md"
+    tier: config
+  - path: "~/.copilot"
+    tier: config
+  - path: "~/.config/gh-copilot"
+    tier: config
+    legacy: true
+    note: legacy gh-copilot config directory
+shell_patterns:
+  - "COPILOT_HOME"
+  - "gh copilot"
+  - "github-copilot-cli"
+process_names:
+  - copilot
