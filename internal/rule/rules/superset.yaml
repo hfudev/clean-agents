@@ -1,0 +1,42 @@
+id: superset
+name: Superset
+aliases:
+  - superset-sh
+  - paradev
+description: Superset (Paradev) parallel AI coding agent workspace manager
+packages:
+  - manager: brew-cask
+    name: superset
+  - manager: app
+    name: "/Applications/Superset.app"
+  - manager: binary
+    name: "~/.superset/bin/superset"
+  - manager: binary
+    name: "~/.paradev/bin/paradev"
+  - manager: binary
+    name: "~/.local/bin/superset"
+paths:
+  - path: "~/Library/Caches/sh.superset*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Superset"
+    tier: cache
+    os: [darwin]
+  - path: "~/.cache/superset"
+    tier: cache
+  - path: "~/Library/Application Support/Superset"
+    tier: data
+    os: [darwin]
+  - path: "~/.superset/worktrees"
+    tier: data
+  - path: "~/.superset"
+    tier: config
+  - path: "~/.paradev"
+    tier: config
+shell_patterns:
+  - ".superset/bin"
+  - ".paradev/bin"
+process_names:
+  - Superset
+  - superset
+  - paradev
