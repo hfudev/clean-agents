@@ -26,6 +26,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `gemini-cli`  | Gemini CLI         | `gemini`, `google-gemini-cli`             | Google Gemini CLI (incl. renamed/legacy packages)       |
 | `goose` | Goose | `block-goose`, `goose-cli` | Block Goose open-source AI coding agent CLI and desktop app |
 | `herdr`       | Herdr              | `herdr-app`, `herdr-dev`                  | [Herdr](https://herdr.dev/) terminal agent workspace    |
+| `kimi-cli` | Kimi Code CLI | `kimi`, `kimi-code` | Moonshot AI Kimi Code CLI agent (incl. legacy `kimi-cli`) |
 | `kiro-cli` | Kiro CLI | `amazon-q`, `q-cli`, `amazon-q-cli` | AWS Kiro CLI agent (incl. legacy Amazon Q Developer CLI) |
 | `opencode`    | OpenCode           | `open-code`, `opencode-ai`                | OpenCode terminal coding agent                          |
 | `orca`        | Orca               | `orca-ide`, `orca-dev`                    | [Orca](https://orca.dev/) Agent Development Environment |
