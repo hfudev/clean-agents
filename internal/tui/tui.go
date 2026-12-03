@@ -362,11 +362,17 @@ func (m Model) viewSelectAgents() string {
 		meta = append(meta, fmt.Sprintf("%d path(s)", len(rep.Paths)))
 		meta = append(meta, formatBytes(rep.TotalSize))
 
-		fmt.Fprintf(&b, "%s%s %-18s %s\n",
+		procWarn := ""
+		if len(rep.Processes) > 0 {
+			procWarn = "  " + warnStyle.Render(fmt.Sprintf("⚠ %d running", len(rep.Processes)))
+		}
+
+		fmt.Fprintf(&b, "%s%s %-18s %s%s\n",
 			cursor,
 			box,
 			rep.Name,
 			dimStyle.Render(fmt.Sprintf("(%s)  %s", rep.ID, strings.Join(meta, " · "))),
+			procWarn,
 		)
 	}
 	if end < len(m.agents) {
@@ -434,6 +440,10 @@ func (m Model) viewConfirm() string {
 		b.WriteString(dimStyle.Render("Selected files/folders will be moved to Trash.") + "\n\n")
 	}
 
+	if running := m.runningSelectedAgents(); len(running) > 0 {
+		b.WriteString(warnStyle.Render("WARNING: Running processes detected ("+strings.Join(running, ", ")+") — quit them first or files may be recreated.") + "\n\n")
+	}
+
 	var chosen []selectableItem
 	for _, it := range m.items {
 		if it.selected {
@@ -497,6 +507,22 @@ func (m Model) selectedAgentCount() int {
 		}
 	}
 	return n
+}
+
+func (m Model) runningSelectedAgents() []string {
+	selectedIDs := make(map[string]bool)
+	for _, it := range m.items {
+		if it.selected {
+			selectedIDs[it.agentID] = true
+		}
+	}
+	var out []string
+	for _, rep := range m.agents {
+		if selectedIDs[rep.ID] && len(rep.Processes) > 0 {
+			out = append(out, fmt.Sprintf("%s: %d proc(s)", rep.ID, len(rep.Processes)))
+		}
+	}
+	return out
 }
 
 func (m Model) selectedSummary() (int, int64) {

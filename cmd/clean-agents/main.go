@@ -322,7 +322,7 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 		var reports []scanner.AgentReport
 		hasActionable := false
 		for _, r := range targets {
-			rep := sc.ScanAgent(ctx, r, scanner.Options{})
+			rep := sc.ScanAgent(ctx, r, scanner.Options{CheckProcesses: true})
 			reports = append(reports, rep)
 			if len(rep.Paths) > 0 || (mode == cleaner.ModeUninstall && len(rep.Packages) > 0) {
 				hasActionable = true

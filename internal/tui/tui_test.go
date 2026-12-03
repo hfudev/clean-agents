@@ -122,3 +122,34 @@ func TestSkipAgentStepStartsAtItems(t *testing.T) {
 		t.Fatalf("expected only config file selected, got %+v", sels)
 	}
 }
+
+func TestRunningProcessWarningShownInTUI(t *testing.T) {
+	reports := []scanner.AgentReport{
+		{
+			ID:   "cursor",
+			Name: "Cursor",
+			Paths: []scanner.FoundPath{
+				{Path: "/home/u/.cursor", Tier: rule.TierConfig, Size: 100, IsDir: true},
+			},
+			Processes: []scanner.ProcessHit{
+				{PID: 1234, Command: "/Applications/Cursor.app/Contents/MacOS/Cursor"},
+			},
+		},
+	}
+
+	m := tui.NewModel(tui.Config{
+		Mode:         cleaner.ModeClean,
+		Home:         "/home/u",
+		Reports:      reports,
+		DefaultTiers: map[rule.Tier]bool{rule.TierConfig: true},
+	})
+
+	if !strings.Contains(m.View(), "1 running") {
+		t.Fatalf("expected running process badge on agent list, got:\n%s", m.View())
+	}
+
+	m = sendKeys(m, " ", "enter", "enter")
+	if !strings.Contains(m.View(), "Running processes detected") {
+		t.Fatalf("expected running process warning on confirm screen, got:\n%s", m.View())
+	}
+}
