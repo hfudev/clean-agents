@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.0 (2026-12-03)
+
+### Feat
+
+- **cleaner**: escalate via sudo on demand for permission-denied removals
+
+### Fix
+
+- **cleaner**: pass -- before owner:group in sudo chown
+
 ## v0.2.0 (2026-12-03)
 
 ### Feat
