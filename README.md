@@ -49,6 +49,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `qwen-code` | Qwen Code | `qwen`, `qwen-cli` | Alibaba Qwen Code terminal coding agent |
 | `trae` | Trae | `trae-ide`, `trae-cn` | ByteDance Trae AI IDE (international and China editions) |
 | `vibe` | Mistral Vibe | `mistral-vibe`, `vibe-cli` | Mistral AI Vibe terminal coding agent |
+| `vibe-kanban` | Vibe Kanban | `vibekanban`, `bloop-vibe-kanban` | Bloop Vibe Kanban multi-agent orchestration workspace |
 | `void` | Void | `void-editor`, `void-ide` | Void open-source AI code editor |
 | `warp` | Warp | `warp-terminal`, `warp-preview` | Warp Agentic Development Environment and AI terminal |
 | `windsurf`    | Windsurf           | `codeium`, `codeium-windsurf`             | Windsurf (formerly Codeium) AI IDE                      |
