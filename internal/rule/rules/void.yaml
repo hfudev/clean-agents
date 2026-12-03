@@ -1,0 +1,56 @@
+id: void
+name: Void
+aliases:
+  - void-editor
+  - void-ide
+description: Void open-source AI code editor
+packages:
+  - manager: brew-cask
+    name: void
+  - manager: app
+    name: "/Applications/Void.app"
+  - manager: binary
+    name: "/usr/local/bin/void"
+paths:
+  - path: "~/Library/Caches/com.voideditor.Void*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Void"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/com.voideditor.Void.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Void/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Void/CachedData"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Void/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Void/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/.cache/Void"
+    tier: cache
+    os: [linux]
+  - path: "~/Library/Application Support/Void"
+    tier: data
+    os: [darwin]
+  - path: "~/.local/share/Void"
+    tier: data
+    os: [linux]
+  - path: "~/Library/Preferences/com.voideditor.Void.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.config/Void"
+    tier: config
+    os: [linux]
+  - path: "~/.void-editor"
+    tier: config
+shell_patterns:
+  - "/Applications/Void.app"
+process_names:
+  - Void
