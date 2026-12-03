@@ -198,3 +198,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete rule schema, supported p
 ## Contributing
 
 Contributions—especially new or updated agent rules—are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+
+## License
+
+[GNU General Public License v3.0](LICENSE)
+

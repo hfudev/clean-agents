@@ -57,13 +57,13 @@ jobs:
               -ldflags "-s -w -X main.version=${TAG}" \
               -o "${staging}/clean-agents${ext}" \
               ./cmd/clean-agents
-            cp README.md "$staging/"
+            cp README.md LICENSE "$staging/"
 
             archive="clean-agents_${VERSION}_${os}_${arch}"
             if [ "$os" = "windows" ]; then
-              (cd "$staging" && zip -q "../release/${archive}.zip" "clean-agents${ext}" README.md)
+              (cd "$staging" && zip -q "../release/${archive}.zip" "clean-agents${ext}" README.md LICENSE)
             else
-              tar -C "$staging" -czf "dist/release/${archive}.tar.gz" "clean-agents${ext}" README.md
+              tar -C "$staging" -czf "dist/release/${archive}.tar.gz" "clean-agents${ext}" README.md LICENSE
             fi
           done
 
