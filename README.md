@@ -25,6 +25,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `claude-desktop` | Claude Desktop | `claude-app` | Anthropic Claude Desktop application (MCP host) |
 | `cline` | Cline CLI | `cline-cli` | Cline autonomous coding agent CLI |
 | `codex`       | OpenAI Codex CLI   | `openai-codex`, `codex-cli`               | OpenAI Codex terminal coding agent                      |
+| `codex-app` | OpenAI Codex App | `openai-codex-app`, `codex-desktop` | OpenAI Codex macOS desktop application |
 | `continue` | Continue CLI | `cn`, `continue-cli` | Continue.dev terminal coding agent CLI and `~/.continue` config |
 | `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` | GitHub Copilot CLI (incl. legacy `gh-copilot`)          |
 | `crush` | Crush | `charm-crush`, `crush-cli` | Charmbracelet Crush terminal AI coding agent |

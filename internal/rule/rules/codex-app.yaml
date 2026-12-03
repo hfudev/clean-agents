@@ -1,0 +1,46 @@
+id: codex-app
+name: OpenAI Codex App
+aliases:
+  - openai-codex-app
+  - codex-desktop
+description: OpenAI Codex macOS desktop application
+packages:
+  - manager: brew-cask
+    name: codex-app
+  - manager: app
+    name: "/Applications/Codex.app"
+paths:
+  - path: "~/Library/Caches/com.openai.codex*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/com.openai.codex"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/HTTPStorages/com.openai.codex*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/com.openai.codex.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Codex/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Codex/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Codex/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Codex/Crashpad"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Codex"
+    tier: data
+    os: [darwin]
+  - path: "~/Library/Preferences/com.openai.codex.plist"
+    tier: config
+    os: [darwin]
+shell_patterns:
+  - "/Applications/Codex.app"
+process_names:
+  - Codex
