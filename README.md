@@ -1,26 +1,94 @@
 # clean-agents
 
-A lightweight Go CLI for uninstalling AI coding agents **package-manager-first** and cleaning their residual files by risk tier.
+A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **package-manager-first** and cleaning their residual files by risk tier.
 
 ## Features
 
-- **Package-manager first**: detects installations across `brew`, `brew --cask`, `npm`, `pnpm`, `bun`, `uv`, `pipx`, `cargo`, standalone binaries, and macOS `.app` bundles, uninstalls via the package manager first, then re-scans for leftover files.
+- **Interactive TUI**: run `clean-agents clean` or `clean-agents uninstall` in a terminal to multi-select agents (`Space`), then multi-select individual files, folders, and packages (`Space`) with live size calculation and running-process warnings.
+- **Package-manager first**: detects installations across `brew`, `brew-cask`, `npm`, `pnpm`, `bun`, `uv`, `pipx`, `cargo`, standalone binaries, and macOS `.app` bundles, uninstalls via the package manager first, then cleans leftover files.
 - **Renamed & legacy tracking**: handles renamed packages and legacy paths (e.g. `gemini-cli` across `@google/gemini-cli`, `gemini-cli`, `@google/gemini`, `@google-ai/gemini-cli`, `~/.gemini-cli`, etc.).
 - **Tiered residual cleanup**: separates files into `cache`, `data` (sessions/history), and `config` (settings/credentials/skills).
-- **Safe by default**: supports `--dry-run`, prompts before modifying, moves removed files to Trash instead of `rm -rf` (use `--permanent` to delete directly), and blocks protected system/home directories.
+- **Safe by default**: moves removed files to Trash instead of `rm -rf` (use `--permanent` to delete directly), supports `--dry-run`, warns when agent processes are still running, and blocks protected system/home directories.
 - **Declarative YAML rules**: built-in rules embedded into a single binary, extensible via `~/.config/clean-agents/rules/*.yaml`.
 
 ## Built-in Agents
 
-`aider`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `opencode`, `windsurf`
+| ID | Name | Aliases |
+| --- | --- | --- |
+| `aider` | Aider | `aider-chat` |
+| `claude-code` | Claude Code | `claude` |
+| `codex` | OpenAI Codex CLI | `openai-codex` |
+| `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` |
+| `cursor` | Cursor | `cursor-ide`, `cursor-agent` |
+| `gemini-cli` | Gemini CLI | `gemini`, `google-gemini-cli` |
+| `opencode` | OpenCode | `open-code`, `opencode-ai` |
+| `windsurf` | Windsurf | `codeium-windsurf` |
 
-## Build & Install
+Run `clean-agents list` to see all built-in and custom rules loaded on your machine.
+
+## Installation
+
+### Option 1: Prebuilt Binary (Recommended)
+
+Download the archive for your OS and architecture from [GitHub Releases](https://github.com/fuhanxi/clean-agents/releases) (`darwin/arm64`, `darwin/amd64`, `linux/amd64`, `linux/arm64`, `windows/amd64`, `windows/arm64`).
+
+For example, on macOS (Apple Silicon):
 
 ```bash
-go build -o clean-agents ./cmd/clean-agents
+# Replace <version> with the latest release tag (without the leading "v"), e.g. 0.1.0
+tar -xzf clean-agents_<version>_darwin_arm64.tar.gz
+mv clean-agents /usr/local/bin/
+clean-agents version
+```
+
+### Option 2: `go install`
+
+Requires Go installed locally:
+
+```bash
+go install github.com/fuhanxi/clean-agents/cmd/clean-agents@latest
+```
+
+### Option 3: Build from Source
+
+```bash
+git clone https://github.com/fuhanxi/clean-agents.git
+cd clean-agents
+make build     # builds ./clean-agents
+make install   # installs to GOPATH/bin
 ```
 
 ## Usage
+
+### Interactive TUI (Recommended)
+
+When run in a terminal without `--yes`, `--dry-run`, or `--json`, `clean` and `uninstall` open an interactive multi-select TUI:
+
+```bash
+# 1) Multi-select agents -> 2) Multi-select files/folders -> 3) Confirm
+clean-agents clean
+
+# Skip agent selection and go straight to file/folder multi-select for gemini-cli
+clean-agents clean gemini-cli
+
+# Multi-select agents -> Multi-select packages + residual files -> Confirm
+clean-agents uninstall
+```
+
+#### TUI Keybindings
+
+| Key | Action |
+| --- | --- |
+| `↑` / `↓` or `k` / `j` | Move cursor |
+| `Space` | Toggle selection (multi-select) |
+| `a` | Select all / deselect all |
+| `Enter` | Next step / confirm |
+| `Backspace` / `Esc` | Go back to previous step (or quit from step 1) |
+| `q` / `Ctrl+C` | Quit without making changes |
+
+> **Tip**: In `clean` mode, `cache` paths are pre-checked by default while `data` and `config` paths are shown unchecked so you can toggle any of them with `Space`. Pass `--include-data` or `--purge` to pre-check additional tiers, or `--permanent` to delete directly instead of moving to Trash.
+
+### Inspect & Diagnose
 
 ```bash
 # List supported agents and aliases
@@ -30,14 +98,22 @@ clean-agents list
 clean-agents scan
 clean-agents scan gemini-cli --json
 
-# Full check including shell rc lines, running processes, and repo worktrees
+# Full check including shell rc lines, running processes, and git repo worktrees
 clean-agents doctor --repo .
+```
 
-# Clean cache only (keep the agent installed)
+### Non-Interactive / Script Mode
+
+Use `--dry-run`, `--yes`, or `--json` for previews and automation:
+
+```bash
+# Preview cache cleanup without modifying anything
 clean-agents clean --dry-run
-clean-agents clean claude-code --include-data
 
-# Uninstall via package manager first, then clean cache + data residuals
+# Clean cache + data for claude-code without prompts
+clean-agents clean claude-code --include-data --yes
+
+# Uninstall gemini-cli via package manager first, then clean cache + data
 clean-agents uninstall gemini-cli --dry-run
 clean-agents uninstall gemini-cli --yes
 
@@ -47,7 +123,7 @@ clean-agents uninstall gemini-cli --purge --yes
 
 ## Custom Rules
 
-Drop any `*.yaml` file into `~/.config/clean-agents/rules/` (matching an existing `id` overrides the built-in rule):
+Want to track an agent that isn't built in yet, or override an existing rule? Drop any `*.yaml` (or `*.yml`) file into `~/.config/clean-agents/rules/`:
 
 ```yaml
 id: my-agent
@@ -67,4 +143,19 @@ paths:
     tier: data
   - path: "~/.config/my-agent"
     tier: config
+  - path: "~/Library/Caches/MyAgent"
+    tier: cache
+    os: [darwin]
+shell_patterns:
+  - "MY_AGENT_API_KEY"
+process_names:
+  - my-agent
 ```
+
+A custom rule with the same `id` as a built-in rule overrides the built-in one.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete rule schema, supported package managers, and how to submit a new built-in rule via PR.
+
+## Contributing
+
+Contributions—especially new or updated agent rules—are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
