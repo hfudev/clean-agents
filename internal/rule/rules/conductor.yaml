@@ -1,0 +1,40 @@
+id: conductor
+name: Conductor
+aliases:
+  - conductor-app
+  - conductor-build
+description: Conductor macOS multi-agent git worktree workspace (conductor.build)
+packages:
+  - manager: brew-cask
+    name: conductor
+  - manager: app
+    name: "/Applications/Conductor.app"
+paths:
+  - path: "~/Library/Caches/com.conductor.app*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Conductor"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/com.conductor.app.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/com.conductor.app"
+    tier: data
+    os: [darwin]
+  - path: "~/Library/Preferences/com.conductor.app.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.conductor/settings.managed.toml"
+    tier: config
+  - path: "~/.conductor/settings.managed.json"
+    tier: config
+    legacy: true
+    note: legacy JSON managed settings file
+  - path: "~/.conductor"
+    tier: config
+shell_patterns:
+  - "/Applications/Conductor.app"
+  - ".conductor"
+process_names:
+  - Conductor
