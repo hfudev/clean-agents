@@ -50,7 +50,7 @@ func TestSudoElevatorCachesAuthAndRunsChown(t *testing.T) {
 	joined := strings.Join(cmds, "\n")
 	for _, want := range []string{
 		"sudo mv -- /usr/local/bin/trae /tmp/Trash/trae",
-		"sudo chown -hR ",
+		"sudo chown -hR -- ",
 		"sudo rm -rf -- /usr/local/bin/other",
 	} {
 		if !strings.Contains(joined, want) {

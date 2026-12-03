@@ -117,7 +117,7 @@ func (e *SudoElevator) MoveToTrash(ctx context.Context, src, dest string) error 
 	}
 	// Restore ownership to the current user so emptying Trash later does not hit permission errors.
 	if uid, gid := os.Getuid(), os.Getgid(); uid >= 0 && gid >= 0 {
-		_ = e.run(ctx, "sudo", "chown", "-hR", fmt.Sprintf("%d:%d", uid, gid), "--", dest)
+		_ = e.run(ctx, "sudo", "chown", "-hR", "--", fmt.Sprintf("%d:%d", uid, gid), dest)
 	}
 	return nil
 }
