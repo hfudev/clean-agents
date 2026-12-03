@@ -1,0 +1,45 @@
+id: opencode
+name: OpenCode
+aliases:
+  - open-code
+  - opencode-ai
+description: OpenCode terminal coding agent
+packages:
+  - manager: brew
+    name: opencode
+  - manager: brew
+    name: anomalyco/tap/opencode
+  - manager: brew
+    name: sst/tap/opencode
+    legacy: true
+    note: legacy sst Homebrew tap
+  - manager: npm
+    name: opencode-ai
+  - manager: pnpm
+    name: opencode-ai
+  - manager: bun
+    name: opencode-ai
+  - manager: npm
+    name: opencode
+    legacy: true
+    note: legacy npm package name
+  - manager: binary
+    name: "~/.opencode/bin/opencode"
+  - manager: binary
+    name: "~/.local/bin/opencode"
+paths:
+  - path: "~/.cache/opencode"
+    tier: cache
+  - path: "~/.local/share/opencode"
+    tier: data
+  - path: "~/.local/state/opencode"
+    tier: data
+  - path: "~/.config/opencode"
+    tier: config
+  - path: "~/.opencode"
+    tier: config
+    legacy: true
+shell_patterns:
+  - ".opencode/bin"
+process_names:
+  - opencode

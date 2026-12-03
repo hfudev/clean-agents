@@ -1,0 +1,45 @@
+id: windsurf
+name: Windsurf
+aliases:
+  - codeium
+  - codeium-windsurf
+description: Windsurf (formerly Codeium) AI IDE
+packages:
+  - manager: brew-cask
+    name: windsurf
+  - manager: app
+    name: "/Applications/Windsurf.app"
+paths:
+  - path: "~/Library/Caches/Windsurf"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Windsurf"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Windsurf/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Windsurf/CachedData"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Windsurf/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Windsurf"
+    tier: data
+    os: [darwin]
+  - path: "~/.cache/Windsurf"
+    tier: cache
+    os: [linux]
+  - path: "~/.config/Windsurf"
+    tier: config
+    os: [linux]
+  - path: "~/.codeium"
+    tier: config
+    legacy: true
+    note: legacy Codeium config directory
+shell_patterns:
+  - "windsurf"
+  - "codeium"
+process_names:
+  - Windsurf

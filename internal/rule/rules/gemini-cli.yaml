@@ -1,0 +1,86 @@
+id: gemini-cli
+name: Gemini CLI
+aliases:
+  - gemini
+  - google-gemini-cli
+description: Google Gemini CLI agent (including renamed and legacy packages/paths)
+packages:
+  - manager: npm
+    name: "@google/gemini-cli"
+  - manager: pnpm
+    name: "@google/gemini-cli"
+  - manager: bun
+    name: "@google/gemini-cli"
+  - manager: brew
+    name: gemini-cli
+  - manager: npm
+    name: "gemini-cli"
+    legacy: true
+    note: legacy unscoped npm package name
+  - manager: npm
+    name: "@google/gemini"
+    legacy: true
+    note: legacy npm package name
+  - manager: npm
+    name: "@google-ai/gemini-cli"
+    legacy: true
+    note: legacy scoped npm package name
+  - manager: pnpm
+    name: "gemini-cli"
+    legacy: true
+    note: legacy unscoped pnpm package name
+  - manager: bun
+    name: "gemini-cli"
+    legacy: true
+    note: legacy unscoped bun package name
+  - manager: uv
+    name: "gemini-cli"
+    legacy: true
+    note: legacy Python package name
+  - manager: pipx
+    name: "gemini-cli"
+    legacy: true
+    note: legacy Python package name
+  - manager: binary
+    name: "~/.local/bin/gemini"
+paths:
+  - path: "~/.gemini/tmp"
+    tier: cache
+  - path: "~/.gemini/cache"
+    tier: cache
+  - path: "~/.gemini/telemetry.log"
+    tier: cache
+  - path: "~/.cache/gemini-cli"
+    tier: cache
+  - path: "~/.cache/gemini"
+    tier: cache
+    legacy: true
+    note: legacy cache directory
+  - path: "~/Library/Caches/gemini-cli"
+    tier: cache
+    os: [darwin]
+  - path: "~/.gemini/history"
+    tier: data
+  - path: "~/.gemini/installation_id"
+    tier: data
+  - path: "~/.local/share/gemini-cli"
+    tier: data
+  - path: "~/.gemini/settings.json"
+    tier: config
+  - path: "~/.gemini/oauth_creds.json"
+    tier: config
+  - path: "~/.gemini/google_accounts.json"
+    tier: config
+  - path: "~/.gemini/GEMINI.md"
+    tier: config
+  - path: "~/.config/gemini-cli"
+    tier: config
+  - path: "~/.gemini-cli"
+    tier: config
+    legacy: true
+    note: legacy home dot-directory
+shell_patterns:
+  - "GEMINI_API_KEY"
+  - "gemini-cli"
+process_names:
+  - gemini

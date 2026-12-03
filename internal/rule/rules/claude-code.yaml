@@ -1,0 +1,66 @@
+id: claude-code
+name: Claude Code
+aliases:
+  - claude
+  - cc
+description: Anthropic Claude Code CLI agent
+packages:
+  - manager: brew-cask
+    name: claude-code
+  - manager: npm
+    name: "@anthropic-ai/claude-code"
+  - manager: pnpm
+    name: "@anthropic-ai/claude-code"
+  - manager: bun
+    name: "@anthropic-ai/claude-code"
+  - manager: binary
+    name: "~/.local/bin/claude"
+    note: native installer binary
+  - manager: binary
+    name: "~/.claude/local/claude"
+    legacy: true
+    note: legacy self-installed binary
+paths:
+  - path: "~/.claude/debug"
+    tier: cache
+  - path: "~/.claude/cache"
+    tier: cache
+  - path: "~/.claude/statsig"
+    tier: cache
+  - path: "~/.cache/claude"
+    tier: cache
+  - path: "~/.cache/claude-code"
+    tier: cache
+  - path: "~/.claude.json.backup*"
+    tier: cache
+  - path: "~/.claude/projects"
+    tier: data
+    note: session transcripts and project history
+  - path: "~/.claude/file-history"
+    tier: data
+  - path: "~/.claude/session-env"
+    tier: data
+  - path: "~/.claude/todos"
+    tier: data
+  - path: "~/.claude/shell-snapshots"
+    tier: data
+  - path: "~/.local/share/claude"
+    tier: data
+  - path: "~/.local/state/claude"
+    tier: data
+  - path: "~/.claude/settings.json"
+    tier: config
+  - path: "~/.claude/settings.local.json"
+    tier: config
+  - path: "~/.claude/CLAUDE.md"
+    tier: config
+  - path: "~/.claude.json"
+    tier: config
+  - path: "~/.claude"
+    tier: config
+    note: root claude directory (contains skills, hooks, and remaining state)
+shell_patterns:
+  - ".claude/local"
+  - "CLAUDE_CODE_"
+process_names:
+  - claude

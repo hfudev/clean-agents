@@ -1,0 +1,42 @@
+id: codex
+name: OpenAI Codex CLI
+aliases:
+  - openai-codex
+  - codex-cli
+description: OpenAI Codex terminal coding agent
+packages:
+  - manager: brew-cask
+    name: codex
+  - manager: brew
+    name: codex
+  - manager: npm
+    name: "@openai/codex"
+  - manager: pnpm
+    name: "@openai/codex"
+  - manager: bun
+    name: "@openai/codex"
+  - manager: cargo
+    name: codex-cli
+  - manager: binary
+    name: "~/.local/bin/codex"
+paths:
+  - path: "~/.codex/log"
+    tier: cache
+  - path: "~/.codex/tmp"
+    tier: cache
+  - path: "~/.cache/codex"
+    tier: cache
+  - path: "~/.codex/sessions"
+    tier: data
+  - path: "~/.codex/history.jsonl"
+    tier: data
+  - path: "~/.codex/auth.json"
+    tier: config
+  - path: "~/.codex/config.toml"
+    tier: config
+  - path: "~/.codex"
+    tier: config
+shell_patterns:
+  - "CODEX_HOME"
+process_names:
+  - codex

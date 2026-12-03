@@ -1,0 +1,33 @@
+id: aider
+name: Aider
+aliases:
+  - aider-chat
+description: Aider AI pair programming CLI
+packages:
+  - manager: uv
+    name: aider-chat
+  - manager: pipx
+    name: aider-chat
+  - manager: brew
+    name: aider
+  - manager: binary
+    name: "~/.local/bin/aider"
+paths:
+  - path: "~/.aider.tags.cache*"
+    tier: cache
+  - path: "~/.cache/aider"
+    tier: cache
+  - path: "~/.aider.chat.history.md"
+    tier: data
+  - path: "~/.aider.input.history"
+    tier: data
+  - path: "~/.aider.conf.yml"
+    tier: config
+  - path: "~/.aider.model.settings.yml"
+    tier: config
+  - path: "~/.aider.model.metadata.json"
+    tier: config
+shell_patterns:
+  - "AIDER_"
+process_names:
+  - aider

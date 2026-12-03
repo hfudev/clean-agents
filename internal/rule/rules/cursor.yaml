@@ -1,0 +1,65 @@
+id: cursor
+name: Cursor
+aliases:
+  - cursor-ide
+  - cursor-agent
+description: Cursor AI IDE and CLI agent
+packages:
+  - manager: brew-cask
+    name: cursor
+  - manager: brew-cask
+    name: cursor-cli
+  - manager: app
+    name: "/Applications/Cursor.app"
+  - manager: binary
+    name: "~/.local/bin/cursor-agent"
+  - manager: binary
+    name: "/usr/local/bin/cursor"
+paths:
+  - path: "~/Library/Caches/Cursor"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Caches/todesktop.com.Cursor*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Cursor"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/todesktop.com.Cursor.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/CachedData"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor"
+    tier: data
+    os: [darwin]
+  - path: "~/Library/Preferences/todesktop.com.Cursor.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.cache/Cursor"
+    tier: cache
+    os: [linux]
+  - path: "~/.local/share/Cursor"
+    tier: data
+    os: [linux]
+  - path: "~/.config/Cursor"
+    tier: config
+    os: [linux]
+  - path: "~/.cursor"
+    tier: config
+shell_patterns:
+  - "cursor-agent"
+  - "/Applications/Cursor.app"
+process_names:
+  - Cursor
+  - cursor-agent
