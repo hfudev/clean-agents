@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fuhanxi/clean-agents/internal/cleaner"
-	"github.com/fuhanxi/clean-agents/internal/rule"
-	"github.com/fuhanxi/clean-agents/internal/scanner"
+	"github.com/hfudev/clean-agents/internal/cleaner"
+	"github.com/hfudev/clean-agents/internal/rule"
+	"github.com/hfudev/clean-agents/internal/scanner"
 )
 
 type fakeRunner struct {

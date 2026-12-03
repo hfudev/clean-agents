@@ -1,4 +1,4 @@
-module github.com/fuhanxi/clean-agents
+module github.com/hfudev/clean-agents
 
 go 1.27.4
 

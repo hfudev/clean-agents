@@ -8,7 +8,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/fuhanxi/clean-agents/internal/rule"
+	"github.com/hfudev/clean-agents/internal/rule"
 )
 
 // Runner executes external commands (abstracted for testing).

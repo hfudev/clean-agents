@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/fuhanxi/clean-agents/internal/rule"
+	"github.com/hfudev/clean-agents/internal/rule"
 )
 
 func TestLoadAllAndFind(t *testing.T) {

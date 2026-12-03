@@ -8,10 +8,10 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"golang.org/x/term"
 
-	"github.com/fuhanxi/clean-agents/internal/cleaner"
-	"github.com/fuhanxi/clean-agents/internal/pkgmgr"
-	"github.com/fuhanxi/clean-agents/internal/rule"
-	"github.com/fuhanxi/clean-agents/internal/scanner"
+	"github.com/hfudev/clean-agents/internal/cleaner"
+	"github.com/hfudev/clean-agents/internal/pkgmgr"
+	"github.com/hfudev/clean-agents/internal/rule"
+	"github.com/hfudev/clean-agents/internal/scanner"
 )
 
 // Config controls the interactive selection TUI.

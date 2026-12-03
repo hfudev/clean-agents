@@ -9,11 +9,11 @@ import (
 	"os"
 	"strings"
 
-	"github.com/fuhanxi/clean-agents/internal/cleaner"
-	"github.com/fuhanxi/clean-agents/internal/pkgmgr"
-	"github.com/fuhanxi/clean-agents/internal/rule"
-	"github.com/fuhanxi/clean-agents/internal/scanner"
-	"github.com/fuhanxi/clean-agents/internal/tui"
+	"github.com/hfudev/clean-agents/internal/cleaner"
+	"github.com/hfudev/clean-agents/internal/pkgmgr"
+	"github.com/hfudev/clean-agents/internal/rule"
+	"github.com/hfudev/clean-agents/internal/scanner"
+	"github.com/hfudev/clean-agents/internal/tui"
 )
 
 var version = "0.1.0"

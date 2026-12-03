@@ -8,8 +8,8 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"golang.org/x/term"
 
-	"github.com/fuhanxi/clean-agents/internal/rule"
-	"github.com/fuhanxi/clean-agents/internal/scanner"
+	"github.com/hfudev/clean-agents/internal/rule"
+	"github.com/hfudev/clean-agents/internal/scanner"
 )
 
 const (

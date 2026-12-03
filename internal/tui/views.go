@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/fuhanxi/clean-agents/internal/cleaner"
+	"github.com/hfudev/clean-agents/internal/cleaner"
 )
 
 func (m Model) View() string {
