@@ -5,10 +5,12 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
 	"github.com/hfudev/clean-agents/internal/cleaner"
+	"github.com/hfudev/clean-agents/internal/pkgmgr"
 	"github.com/hfudev/clean-agents/internal/rule"
 	"github.com/hfudev/clean-agents/internal/scanner"
 )
@@ -215,5 +217,92 @@ func TestMoveToTrashHandlesSameBasenameCollisions(t *testing.T) {
 		if _, err := os.Lstat(d); !os.IsNotExist(err) {
 			t.Fatalf("expected %s to be moved to trash", d)
 		}
+	}
+}
+
+type fakeElevator struct {
+	trashed [][2]string
+	removed []string
+	err     error
+}
+
+func (f *fakeElevator) MoveToTrash(_ context.Context, src, dest string) error {
+	f.trashed = append(f.trashed, [2]string{src, dest})
+	return f.err
+}
+
+func (f *fakeElevator) RemoveAll(_ context.Context, target string) error {
+	f.removed = append(f.removed, target)
+	return f.err
+}
+
+func TestPermissionDeniedFallsBackToElevator(t *testing.T) {
+	if runtime.GOOS == "windows" || os.Geteuid() == 0 {
+		t.Skip("permission test requires non-root Unix")
+	}
+
+	home := t.TempDir()
+	trash := filepath.Join(home, ".Trash")
+	roDir := filepath.Join(home, "bin")
+	binPath := filepath.Join(roDir, "trae")
+
+	if err := os.MkdirAll(roDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(binPath, []byte("#!/bin/sh\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(roDir, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(roDir, 0o755) })
+
+	sel := cleaner.Selection{
+		AgentID:   "trae",
+		AgentName: "Trae",
+		Packages: []pkgmgr.InstalledPkg{
+			{Manager: "binary", Name: "trae", Location: binPath},
+		},
+	}
+
+	// Without elevator: returns permission error.
+	resNoElev := cleaner.RunSelection(context.Background(), &fakeRunner{}, home, sel, cleaner.Options{
+		Mode:     cleaner.ModeUninstall,
+		TrashDir: trash,
+	})
+	if len(resNoElev.Actions) != 1 || resNoElev.Actions[0].Status != "error" {
+		t.Fatalf("expected permission error without elevator, got %+v", resNoElev.Actions)
+	}
+
+	// With elevator (Trash mode): falls back to MoveToTrash.
+	elev := &fakeElevator{}
+	resTrash := cleaner.RunSelection(context.Background(), &fakeRunner{}, home, sel, cleaner.Options{
+		Mode:     cleaner.ModeUninstall,
+		TrashDir: trash,
+		Elevator: elev,
+	})
+	if len(resTrash.Actions) != 1 || resTrash.Actions[0].Status != "ok" {
+		t.Fatalf("expected elevated trash to succeed, got %+v", resTrash.Actions)
+	}
+	if !strings.Contains(resTrash.Actions[0].Detail, "(sudo)") {
+		t.Errorf("expected detail to note sudo, got %q", resTrash.Actions[0].Detail)
+	}
+	if len(elev.trashed) != 1 || elev.trashed[0][0] != binPath {
+		t.Fatalf("expected MoveToTrash called for %s, got %+v", binPath, elev.trashed)
+	}
+
+	// With elevator (Permanent mode): falls back to RemoveAll.
+	elevPerm := &fakeElevator{}
+	resPerm := cleaner.RunSelection(context.Background(), &fakeRunner{}, home, sel, cleaner.Options{
+		Mode:      cleaner.ModeUninstall,
+		TrashDir:  trash,
+		Permanent: true,
+		Elevator:  elevPerm,
+	})
+	if len(resPerm.Actions) != 1 || resPerm.Actions[0].Status != "ok" || resPerm.Actions[0].Detail != "sudo" {
+		t.Fatalf("expected elevated permanent delete to succeed, got %+v", resPerm.Actions)
+	}
+	if len(elevPerm.removed) != 1 || elevPerm.removed[0] != binPath {
+		t.Fatalf("expected RemoveAll called for %s, got %+v", binPath, elevPerm.removed)
 	}
 }

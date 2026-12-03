@@ -220,6 +220,7 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 		Purge:       *purge,
 		DryRun:      true,
 		Permanent:   *permanent,
+		Elevator:    cleaner.NewSudoElevator(tui.IsTerminal() && !*asJSON),
 	}
 
 	if interactive {

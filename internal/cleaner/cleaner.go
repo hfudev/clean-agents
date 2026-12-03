@@ -2,6 +2,7 @@ package cleaner
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -29,6 +30,7 @@ type Options struct {
 	DryRun      bool
 	Permanent   bool // bypass Trash and remove directly
 	TrashDir    string
+	Elevator    Elevator // optional on-demand privilege escalation for permission-denied paths
 }
 
 type ActionRecord struct {
@@ -124,7 +126,7 @@ func Run(ctx context.Context, runner pkgmgr.Runner, home string, r rule.Rule, op
 					continue
 				}
 			}
-			rec := removeTarget(pkg.Manager, pkg.Location, home, trashDir, opts)
+			rec := removeTarget(ctx, pkg.Manager, pkg.Location, home, trashDir, opts)
 			res.Actions = append(res.Actions, rec)
 		}
 	}
@@ -138,10 +140,14 @@ func Run(ctx context.Context, runner pkgmgr.Runner, home string, r rule.Rule, op
 	tiers := AllowedTiers(opts)
 	selected := filterAndPrunePaths(paths, tiers)
 	for _, p := range selected {
-		rec := removeTarget("path", p.Path, home, trashDir, opts)
+		rec := removeTarget(ctx, "path", p.Path, home, trashDir, opts)
+		elevated := isElevatedDetail(rec.Detail)
 		rec.Detail = string(p.Tier)
 		if p.Legacy {
 			rec.Detail += ",legacy"
+		}
+		if elevated {
+			rec.Detail += ",sudo"
 		}
 		if rec.Status == "ok" || rec.Status == "planned" {
 			res.Freed += p.Size
@@ -221,15 +227,19 @@ func RunSelection(ctx context.Context, runner pkgmgr.Runner, home string, sel Se
 				continue
 			}
 		}
-		res.Actions = append(res.Actions, removeTarget(pkg.Manager, pkg.Location, home, trashDir, opts))
+		res.Actions = append(res.Actions, removeTarget(ctx, pkg.Manager, pkg.Location, home, trashDir, opts))
 	}
 
 	// Step 3: Remove selected paths (dropping children covered by a selected parent directory).
 	for _, p := range pruneCoveredPaths(sel.Paths) {
-		rec := removeTarget("path", p.Path, home, trashDir, opts)
+		rec := removeTarget(ctx, "path", p.Path, home, trashDir, opts)
+		elevated := isElevatedDetail(rec.Detail)
 		rec.Detail = string(p.Tier)
 		if p.Legacy {
 			rec.Detail += ",legacy"
+		}
+		if elevated {
+			rec.Detail += ",sudo"
 		}
 		if rec.Status == "ok" || rec.Status == "planned" {
 			res.Freed += p.Size
@@ -273,7 +283,11 @@ func pruneCoveredPaths(paths []scanner.FoundPath) []scanner.FoundPath {
 	return out
 }
 
-func removeTarget(kind, target, home, trashDir string, opts Options) ActionRecord {
+func isElevatedDetail(detail string) bool {
+	return detail == "sudo" || strings.HasSuffix(detail, " (sudo)")
+}
+
+func removeTarget(ctx context.Context, kind, target, home, trashDir string, opts Options) ActionRecord {
 	if err := rule.ValidateSafePath(target, home); err != nil {
 		return ActionRecord{Kind: kind, Target: target, Status: "error", Error: err.Error()}
 	}
@@ -289,15 +303,25 @@ func removeTarget(kind, target, home, trashDir string, opts Options) ActionRecor
 	}
 	if opts.Permanent {
 		if err := os.RemoveAll(target); err != nil {
+			if errors.Is(err, os.ErrPermission) && opts.Elevator != nil {
+				if elevErr := opts.Elevator.RemoveAll(ctx, target); elevErr != nil {
+					return ActionRecord{Kind: kind, Target: target, Status: "error", Error: elevErr.Error()}
+				}
+				return ActionRecord{Kind: kind, Target: target, Detail: "sudo", Status: "ok"}
+			}
 			return ActionRecord{Kind: kind, Target: target, Status: "error", Error: err.Error()}
 		}
 		return ActionRecord{Kind: kind, Target: target, Status: "ok"}
 	}
-	dest, err := moveToTrash(target, trashDir)
+	dest, elevated, err := moveToTrash(ctx, target, trashDir, opts.Elevator)
 	if err != nil {
 		return ActionRecord{Kind: kind, Target: target, Status: "error", Error: err.Error()}
 	}
-	return ActionRecord{Kind: kind, Target: target, Detail: "trashed -> " + dest, Status: "ok"}
+	detail := "trashed -> " + dest
+	if elevated {
+		detail += " (sudo)"
+	}
+	return ActionRecord{Kind: kind, Target: target, Detail: detail, Status: "ok"}
 }
 
 func defaultTrashDir(home string) string {
@@ -310,9 +334,9 @@ func defaultTrashDir(home string) string {
 	return filepath.Join(home, ".local", "share", "Trash", "files")
 }
 
-func moveToTrash(src, trashDir string) (string, error) {
+func moveToTrash(ctx context.Context, src, trashDir string, elev Elevator) (string, bool, error) {
 	if err := os.MkdirAll(trashDir, 0o755); err != nil {
-		return "", fmt.Errorf("create trash dir: %w", err)
+		return "", false, fmt.Errorf("create trash dir: %w", err)
 	}
 	base := filepath.Base(src)
 	dest := filepath.Join(trashDir, base)
@@ -327,7 +351,13 @@ func moveToTrash(src, trashDir string) (string, error) {
 		}
 	}
 	if err := os.Rename(src, dest); err != nil {
-		return "", fmt.Errorf("move %s to trash: %w", src, err)
+		if errors.Is(err, os.ErrPermission) && elev != nil {
+			if elevErr := elev.MoveToTrash(ctx, src, dest); elevErr != nil {
+				return "", false, fmt.Errorf("move %s to trash: %w", src, elevErr)
+			}
+			return dest, true, nil
+		}
+		return "", false, fmt.Errorf("move %s to trash: %w", src, err)
 	}
-	return dest, nil
+	return dest, false, nil
 }

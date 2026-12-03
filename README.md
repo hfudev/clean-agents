@@ -8,7 +8,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 - **Package-manager first**: detects installations across `brew`, `brew-cask`, `npm`, `pnpm`, `bun`, `uv`, `pipx`, `cargo`, standalone binaries, and macOS `.app` bundles, uninstalls via the package manager first, then cleans leftover files.
 - **Renamed & legacy tracking**: handles renamed packages and legacy paths (e.g. `gemini-cli` across `@google/gemini-cli`, `gemini-cli`, `@google/gemini`, `@google-ai/gemini-cli`, `~/.gemini-cli`, etc.).
 - **Tiered residual cleanup**: separates files into `cache`, `data` (sessions/history), and `config` (settings/credentials/skills).
-- **Safe by default**: moves removed files to Trash instead of `rm -rf` (use `--permanent` to delete directly), supports `--dry-run`, warns when agent processes are still running, and blocks protected system/home directories.
+- **Safe by default**: moves removed files to Trash instead of `rm -rf` (use `--permanent` to delete directly), supports `--dry-run`, warns when agent processes are still running, blocks protected system/home directories, and escalates via `sudo` on demand when removing protected system paths (such as `/usr/local/bin/*`) in an interactive terminal.
 - **Declarative YAML rules**: built-in rules embedded into a single binary, extensible via `~/.config/clean-agents/rules/*.yaml`.
 
 ## What Is Supported
