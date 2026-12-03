@@ -14,6 +14,7 @@ import (
 	"github.com/fuhanxi/clean-agents/internal/pkgmgr"
 	"github.com/fuhanxi/clean-agents/internal/rule"
 	"github.com/fuhanxi/clean-agents/internal/scanner"
+	"github.com/fuhanxi/clean-agents/internal/tui"
 )
 
 var version = "0.1.0"
@@ -63,11 +64,12 @@ Usage:
   clean-agents scan [agent...] [--all] [--check-shell] [--check-processes] [--repo <dir>] [--json]
   clean-agents doctor [agent...] [--repo <dir>] [--json]
   clean-agents clean [agent...] [--include-data] [--purge] [--dry-run] [--yes] [--permanent] [--json]
-  clean-agents uninstall <agent...> [--purge] [--dry-run] [--yes] [--permanent] [--json]
+  clean-agents uninstall [agent...] [--purge] [--dry-run] [--yes] [--permanent] [--json]
   clean-agents version
 
 Notes:
-  - By default, clean/uninstall asks for confirmation and moves files to Trash.
+  - In a terminal without --yes/--dry-run/--json, clean and uninstall open an interactive TUI.
+  - By default, clean/uninstall moves files to Trash (use --permanent to delete directly).
   - Use --dry-run to preview actions without modifying anything.
   - Custom YAML rules are loaded from ~/.config/clean-agents/rules/*.yaml.
 `)
@@ -287,7 +289,9 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 		return 2
 	}
 
-	if mode == cleaner.ModeUninstall && len(posArgs) == 0 {
+	interactive := !*yes && !*asJSON && !*dryRun && tui.IsTerminal()
+
+	if mode == cleaner.ModeUninstall && len(posArgs) == 0 && !interactive {
 		fmt.Fprintln(os.Stderr, "error: uninstall requires at least one agent name (e.g. 'clean-agents uninstall gemini-cli')")
 		return 2
 	}
@@ -311,6 +315,60 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 		Purge:       *purge,
 		DryRun:      true,
 		Permanent:   *permanent,
+	}
+
+	if interactive {
+		sc := scanner.New(runner, home)
+		var reports []scanner.AgentReport
+		hasActionable := false
+		for _, r := range targets {
+			rep := sc.ScanAgent(ctx, r, scanner.Options{})
+			reports = append(reports, rep)
+			if len(rep.Paths) > 0 || (mode == cleaner.ModeUninstall && len(rep.Packages) > 0) {
+				hasActionable = true
+			}
+		}
+		if !hasActionable {
+			fmt.Println("Nothing to clean.")
+			return 0
+		}
+
+		selections, confirmed, err := tui.Run(tui.Config{
+			Mode:          mode,
+			Home:          home,
+			Reports:       reports,
+			SkipAgentStep: len(posArgs) > 0,
+			DefaultTiers:  cleaner.AllowedTiers(opts),
+			Permanent:     *permanent,
+		})
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+			return 1
+		}
+		if !confirmed || len(selections) == 0 {
+			fmt.Println("Aborted.")
+			return 0
+		}
+
+		opts.DryRun = false
+		var executed []cleaner.Result
+		hasErr := false
+		for _, sel := range selections {
+			res := cleaner.RunSelection(ctx, runner, home, sel, opts)
+			if len(res.Actions) > 0 {
+				executed = append(executed, res)
+				for _, a := range res.Actions {
+					if a.Status == "error" {
+						hasErr = true
+					}
+				}
+			}
+		}
+		printResults(executed)
+		if hasErr {
+			return 1
+		}
+		return 0
 	}
 
 	var plan []cleaner.Result

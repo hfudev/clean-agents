@@ -10,6 +10,7 @@ import (
 
 	"github.com/fuhanxi/clean-agents/internal/cleaner"
 	"github.com/fuhanxi/clean-agents/internal/rule"
+	"github.com/fuhanxi/clean-agents/internal/scanner"
 )
 
 type fakeRunner struct {
@@ -140,5 +141,41 @@ func TestDryRunDoesNotModifyFilesystem(t *testing.T) {
 	}
 	if _, err := os.Lstat(cacheDir); err != nil {
 		t.Fatalf("dry-run should not remove files: %v", err)
+	}
+}
+
+func TestRunSelectionRemovesOnlyChosenPaths(t *testing.T) {
+	home := t.TempDir()
+	trash := filepath.Join(home, ".Trash")
+	chosen := filepath.Join(home, ".gemini", "tmp")
+	kept := filepath.Join(home, ".gemini", "history")
+	for _, d := range []string{chosen, kept} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(chosen, "x.log"), []byte("hello"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	res := cleaner.RunSelection(context.Background(), &fakeRunner{}, home, cleaner.Selection{
+		AgentID:   "gemini-cli",
+		AgentName: "Gemini CLI",
+		Paths: []scanner.FoundPath{
+			{Path: chosen, Tier: rule.TierCache, Size: 5, IsDir: true},
+		},
+	}, cleaner.Options{
+		Mode:     cleaner.ModeClean,
+		TrashDir: trash,
+	})
+
+	if res.Freed != 5 {
+		t.Fatalf("expected 5 freed bytes, got %d", res.Freed)
+	}
+	if _, err := os.Lstat(chosen); !os.IsNotExist(err) {
+		t.Fatalf("expected chosen dir to be moved to trash")
+	}
+	if _, err := os.Lstat(kept); err != nil {
+		t.Fatalf("expected unselected dir to remain intact: %v", err)
 	}
 }

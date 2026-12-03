@@ -152,6 +152,94 @@ func Run(ctx context.Context, runner pkgmgr.Runner, home string, r rule.Rule, op
 	return res
 }
 
+// Selection represents an explicit set of packages and paths chosen for an agent (e.g. via TUI).
+type Selection struct {
+	AgentID   string
+	AgentName string
+	Packages  []pkgmgr.InstalledPkg
+	Paths     []scanner.FoundPath
+}
+
+// RunSelection executes (or previews when DryRun=true) removal for an explicitly chosen set of packages and paths.
+func RunSelection(ctx context.Context, runner pkgmgr.Runner, home string, sel Selection, opts Options) Result {
+	res := Result{
+		AgentID:   sel.AgentID,
+		AgentName: sel.AgentName,
+		DryRun:    opts.DryRun,
+	}
+	trashDir := opts.TrashDir
+	if trashDir == "" {
+		trashDir = defaultTrashDir(home)
+	}
+
+	// Step 1: Uninstall selected managed packages first.
+	for _, pkg := range sel.Packages {
+		if pkg.Manager == "binary" || pkg.Manager == "app" {
+			continue
+		}
+		cmdStr := strings.Join(pkg.Uninstall, " ")
+		if opts.DryRun {
+			res.Actions = append(res.Actions, ActionRecord{
+				Kind:   "package",
+				Target: fmt.Sprintf("%s:%s", pkg.Manager, pkg.Name),
+				Detail: cmdStr,
+				Status: "planned",
+			})
+			continue
+		}
+		if _, err := pkgmgr.Uninstall(ctx, runner, pkg); err != nil {
+			res.Actions = append(res.Actions, ActionRecord{
+				Kind:   "package",
+				Target: fmt.Sprintf("%s:%s", pkg.Manager, pkg.Name),
+				Detail: cmdStr,
+				Status: "error",
+				Error:  err.Error(),
+			})
+			continue
+		}
+		res.Actions = append(res.Actions, ActionRecord{
+			Kind:   "package",
+			Target: fmt.Sprintf("%s:%s", pkg.Manager, pkg.Name),
+			Detail: cmdStr,
+			Status: "ok",
+		})
+	}
+
+	// Step 2: Remove selected standalone binaries/apps if still present.
+	for _, pkg := range sel.Packages {
+		if pkg.Manager != "binary" && pkg.Manager != "app" {
+			continue
+		}
+		if !opts.DryRun {
+			if _, err := os.Lstat(pkg.Location); os.IsNotExist(err) {
+				res.Actions = append(res.Actions, ActionRecord{
+					Kind:   pkg.Manager,
+					Target: pkg.Location,
+					Detail: "already removed by package manager",
+					Status: "skipped",
+				})
+				continue
+			}
+		}
+		res.Actions = append(res.Actions, removeTarget(pkg.Manager, pkg.Location, home, trashDir, opts))
+	}
+
+	// Step 3: Remove selected paths (dropping children covered by a selected parent directory).
+	for _, p := range pruneCoveredPaths(sel.Paths) {
+		rec := removeTarget("path", p.Path, home, trashDir, opts)
+		rec.Detail = string(p.Tier)
+		if p.Legacy {
+			rec.Detail += ",legacy"
+		}
+		if rec.Status == "ok" || rec.Status == "planned" {
+			res.Freed += p.Size
+		}
+		res.Actions = append(res.Actions, rec)
+	}
+
+	return res
+}
+
 // filterAndPrunePaths selects paths in allowed tiers and drops children whose parent dir is also selected.
 func filterAndPrunePaths(paths []scanner.FoundPath, allowed map[rule.Tier]bool) []scanner.FoundPath {
 	var filtered []scanner.FoundPath
@@ -160,12 +248,17 @@ func filterAndPrunePaths(paths []scanner.FoundPath, allowed map[rule.Tier]bool) 
 			filtered = append(filtered, p)
 		}
 	}
-	sort.Slice(filtered, func(i, j int) bool {
-		return len(filtered[i].Path) < len(filtered[j].Path)
+	return pruneCoveredPaths(filtered)
+}
+
+func pruneCoveredPaths(paths []scanner.FoundPath) []scanner.FoundPath {
+	sorted := append([]scanner.FoundPath(nil), paths...)
+	sort.Slice(sorted, func(i, j int) bool {
+		return len(sorted[i].Path) < len(sorted[j].Path)
 	})
 
 	var out []scanner.FoundPath
-	for _, cand := range filtered {
+	for _, cand := range sorted {
 		covered := false
 		for _, kept := range out {
 			if kept.IsDir && strings.HasPrefix(cand.Path, kept.Path+string(os.PathSeparator)) {
