@@ -1,0 +1,53 @@
+id: goose
+name: Goose
+aliases:
+  - block-goose
+  - goose-cli
+description: Block Goose open-source AI coding agent CLI and desktop app
+packages:
+  - manager: brew
+    name: block-goose-cli
+  - manager: brew-cask
+    name: block-goose
+  - manager: app
+    name: "/Applications/Goose.app"
+  - manager: binary
+    name: "~/.local/bin/goose"
+  - manager: binary
+    name: "/usr/local/bin/goose"
+paths:
+  - path: "~/.cache/goose"
+    tier: cache
+  - path: "~/Library/Caches/com.electron.goose*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Goose"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Goose/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Goose/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Goose/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/.local/share/goose"
+    tier: data
+  - path: "~/.local/state/goose"
+    tier: data
+  - path: "~/Library/Application Support/Goose"
+    tier: data
+    os: [darwin]
+  - path: "~/.config/goose/config.yaml"
+    tier: config
+  - path: "~/.config/goose"
+    tier: config
+shell_patterns:
+  - "GOOSE_PROVIDER"
+  - "GOOSE_MODEL"
+process_names:
+  - goose
+  - Goose
+  - goosed
