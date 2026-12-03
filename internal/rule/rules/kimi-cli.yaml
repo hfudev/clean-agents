@@ -1,0 +1,52 @@
+id: kimi-cli
+name: Kimi Code CLI
+aliases:
+  - kimi
+  - kimi-code
+description: Moonshot AI Kimi Code CLI agent (including legacy Python kimi-cli package)
+packages:
+  - manager: npm
+    name: "@moonshot-ai/kimi-code"
+  - manager: pnpm
+    name: "@moonshot-ai/kimi-code"
+  - manager: bun
+    name: "@moonshot-ai/kimi-code"
+  - manager: brew
+    name: kimi-code
+  - manager: uv
+    name: kimi-cli
+    legacy: true
+    note: legacy Python kimi-cli uv tool
+  - manager: pipx
+    name: kimi-cli
+    legacy: true
+    note: legacy Python kimi-cli pipx package
+  - manager: binary
+    name: "~/.local/bin/kimi"
+paths:
+  - path: "~/.kimi/logs"
+    tier: cache
+  - path: "~/.kimi/cache"
+    tier: cache
+  - path: "~/.cache/kimi"
+    tier: cache
+  - path: "~/.kimi/sessions"
+    tier: data
+  - path: "~/.kimi/history"
+    tier: data
+  - path: "~/.local/share/kimi"
+    tier: data
+  - path: "~/.kimi/config.toml"
+    tier: config
+  - path: "~/.kimi/config.json"
+    tier: config
+  - path: "~/.kimi"
+    tier: config
+  - path: "~/.config/kimi"
+    tier: config
+shell_patterns:
+  - "KIMI_API_KEY"
+  - "MOONSHOT_API_KEY"
+  - "kimi-code"
+process_names:
+  - kimi

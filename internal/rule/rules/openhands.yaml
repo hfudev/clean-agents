@@ -1,0 +1,49 @@
+id: openhands
+name: OpenHands
+aliases:
+  - opendevin
+  - openhands-cli
+description: OpenHands AI software development agent CLI (formerly OpenDevin)
+packages:
+  - manager: uv
+    name: openhands
+  - manager: pipx
+    name: openhands
+  - manager: uv
+    name: openhands-ai
+    legacy: true
+    note: legacy PyPI package name
+  - manager: pipx
+    name: openhands-ai
+    legacy: true
+    note: legacy PyPI package name
+  - manager: binary
+    name: "~/.local/bin/openhands"
+paths:
+  - path: "~/.openhands/cache"
+    tier: cache
+  - path: "~/.openhands/logs"
+    tier: cache
+  - path: "~/.cache/openhands"
+    tier: cache
+  - path: "~/.openhands/conversations"
+    tier: data
+  - path: "~/.openhands/trajectories"
+    tier: data
+  - path: "~/.openhands/agent_settings.json"
+    tier: config
+  - path: "~/.openhands/cli_config.json"
+    tier: config
+  - path: "~/.openhands/mcp.json"
+    tier: config
+  - path: "~/.openhands"
+    tier: config
+  - path: "~/.opendevin"
+    tier: config
+    legacy: true
+    note: legacy OpenDevin home directory
+shell_patterns:
+  - "OPENHANDS_"
+  - "openhands"
+process_names:
+  - openhands

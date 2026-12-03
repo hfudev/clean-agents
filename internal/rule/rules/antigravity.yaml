@@ -1,0 +1,69 @@
+id: antigravity
+name: Antigravity
+aliases:
+  - agy
+  - google-antigravity
+description: Google Antigravity AI IDE and agy CLI agent
+packages:
+  - manager: brew-cask
+    name: antigravity
+  - manager: brew-cask
+    name: antigravity-ide
+  - manager: app
+    name: "/Applications/Antigravity.app"
+  - manager: binary
+    name: "~/.antigravity/antigravity/bin/antigravity"
+  - manager: binary
+    name: "~/.local/bin/agy"
+  - manager: binary
+    name: "/usr/local/bin/agy"
+paths:
+  - path: "~/Library/Caches/com.google.antigravity*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Antigravity"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/com.google.antigravity.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Antigravity/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Antigravity/CachedData"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Antigravity/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Antigravity/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/.cache/Antigravity"
+    tier: cache
+    os: [linux]
+  - path: "~/Library/Application Support/Antigravity"
+    tier: data
+    os: [darwin]
+  - path: "~/.local/share/Antigravity"
+    tier: data
+    os: [linux]
+  - path: "~/.gemini/antigravity/brain"
+    tier: data
+    note: conversation artifacts and transcripts
+  - path: "~/Library/Preferences/com.google.antigravity.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.config/Antigravity"
+    tier: config
+    os: [linux]
+  - path: "~/.gemini/antigravity"
+    tier: config
+  - path: "~/.antigravity"
+    tier: config
+shell_patterns:
+  - ".antigravity"
+  - "Antigravity.app"
+process_names:
+  - Antigravity
+  - agy

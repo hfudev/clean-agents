@@ -1,0 +1,34 @@
+id: plandex
+name: Plandex
+aliases:
+  - plandex-cli
+description: Plandex open-source terminal AI coding engine
+packages:
+  - manager: brew
+    name: plandex
+  - manager: binary
+    name: "/usr/local/bin/plandex"
+  - manager: binary
+    name: "~/.local/bin/plandex"
+paths:
+  - path: "~/.plandex-home/logs"
+    tier: cache
+  - path: "~/.plandex-home-v2/logs"
+    tier: cache
+  - path: "~/.cache/plandex"
+    tier: cache
+  - path: "~/.plandex-home/plans"
+    tier: data
+  - path: "~/.plandex-home"
+    tier: config
+  - path: "~/.plandex-home-v2"
+    tier: config
+  - path: "~/.plandex"
+    tier: config
+    legacy: true
+    note: legacy Plandex home directory
+shell_patterns:
+  - "PLANDEX_"
+  - "plandex"
+process_names:
+  - plandex

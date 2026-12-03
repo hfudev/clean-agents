@@ -1,0 +1,51 @@
+id: pi
+name: Pi
+aliases:
+  - pi-coding-agent
+  - pi-cli
+description: Pi terminal coding agent (including legacy @mariozechner/pi-coding-agent package)
+packages:
+  - manager: npm
+    name: "@earendil-works/pi-coding-agent"
+  - manager: pnpm
+    name: "@earendil-works/pi-coding-agent"
+  - manager: bun
+    name: "@earendil-works/pi-coding-agent"
+  - manager: npm
+    name: "@mariozechner/pi-coding-agent"
+    legacy: true
+    note: legacy scoped npm package before namespace move
+  - manager: pnpm
+    name: "@mariozechner/pi-coding-agent"
+    legacy: true
+    note: legacy scoped pnpm package before namespace move
+  - manager: bun
+    name: "@mariozechner/pi-coding-agent"
+    legacy: true
+    note: legacy scoped bun package before namespace move
+  - manager: binary
+    name: "~/.local/bin/pi"
+paths:
+  - path: "~/.pi/cache"
+    tier: cache
+  - path: "~/.pi/logs"
+    tier: cache
+  - path: "~/.cache/pi"
+    tier: cache
+  - path: "~/.pi/agent/sessions"
+    tier: data
+  - path: "~/.pi/sessions"
+    tier: data
+  - path: "~/.pi/agent/settings.json"
+    tier: config
+  - path: "~/.pi/agent/mcp.json"
+    tier: config
+  - path: "~/.pi/agent"
+    tier: config
+  - path: "~/.pi"
+    tier: config
+shell_patterns:
+  - "PI_CODING_AGENT_DIR"
+  - "pi-coding-agent"
+process_names:
+  - pi

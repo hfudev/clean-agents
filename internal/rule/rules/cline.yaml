@@ -1,0 +1,34 @@
+id: cline
+name: Cline CLI
+aliases:
+  - cline-cli
+description: Cline autonomous coding agent CLI
+packages:
+  - manager: npm
+    name: cline
+  - manager: pnpm
+    name: cline
+  - manager: bun
+    name: cline
+  - manager: binary
+    name: "~/.local/bin/cline"
+paths:
+  - path: "~/.cline/logs"
+    tier: cache
+  - path: "~/.cline/cache"
+    tier: cache
+  - path: "~/.cache/cline"
+    tier: cache
+  - path: "~/.cline/data/tasks"
+    tier: data
+  - path: "~/.cline/data/state"
+    tier: data
+  - path: "~/.cline/data/settings"
+    tier: config
+  - path: "~/.cline"
+    tier: config
+shell_patterns:
+  - "CLINE_DIR"
+  - "cline"
+process_names:
+  - cline

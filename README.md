@@ -15,18 +15,46 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 
 ### Built-in Agents
 
-| ID            | Name               | Aliases                                   | Description                                            |
-| ------------- | ------------------ | ----------------------------------------- | ------------------------------------------------------ |
-| `aider`       | Aider              | `aider-chat`                              | Aider AI pair programming CLI                          |
-| `claude-code` | Claude Code        | `claude`, `cc`                            | Anthropic Claude Code CLI agent                        |
-| `codex`       | OpenAI Codex CLI   | `openai-codex`, `codex-cli`               | OpenAI Codex terminal coding agent                     |
-| `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` | GitHub Copilot CLI (incl. legacy `gh-copilot`)         |
-| `cursor`      | Cursor             | `cursor-ide`, `cursor-agent`              | Cursor AI IDE and CLI agent                            |
+| ID            | Name               | Aliases                                   | Description                                             |
+| ------------- | ------------------ | ----------------------------------------- | ------------------------------------------------------- |
+| `aider`       | Aider              | `aider-chat`                              | Aider AI pair programming CLI                           |
+| `amp` | Amp | `ampcode`, `sourcegraph-amp` | Sourcegraph Amp CLI coding agent (incl. legacy `@sourcegraph/amp`) |
+| `antigravity` | Antigravity | `agy`, `google-antigravity` | Google Antigravity AI IDE and `agy` CLI agent |
+| `auggie` | Auggie | `augment`, `augment-cli` | Augment Code Auggie CLI coding agent |
+| `claude-code` | Claude Code        | `claude`, `cc`                            | Anthropic Claude Code CLI agent                         |
+| `claude-desktop` | Claude Desktop | `claude-app` | Anthropic Claude Desktop application (MCP host) |
+| `cline` | Cline CLI | `cline-cli` | Cline autonomous coding agent CLI |
+| `codex`       | OpenAI Codex CLI   | `openai-codex`, `codex-cli`               | OpenAI Codex terminal coding agent                      |
+| `codex-app` | OpenAI Codex App | `openai-codex-app`, `codex-desktop` | OpenAI Codex macOS desktop application |
+| `conductor` | Conductor | `conductor-app`, `conductor-build` | [Conductor](https://conductor.build/) macOS multi-agent worktree workspace |
+| `continue` | Continue CLI | `cn`, `continue-cli` | Continue.dev terminal coding agent CLI and `~/.continue` config |
+| `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` | GitHub Copilot CLI (incl. legacy `gh-copilot`)          |
+| `crush` | Crush | `charm-crush`, `crush-cli` | Charmbracelet Crush terminal AI coding agent |
+| `cursor`      | Cursor             | `cursor-ide`, `cursor-agent`              | Cursor AI IDE and CLI agent                             |
+| `droid` | Factory Droid | `factory-droid`, `factory` | Factory AI Droid terminal coding agent |
 | `gemini-cli`  | Gemini CLI         | `gemini`, `google-gemini-cli`             | Google Gemini CLI (incl. renamed/legacy packages)       |
+| `goose` | Goose | `block-goose`, `goose-cli` | Block Goose open-source AI coding agent CLI and desktop app |
 | `herdr`       | Herdr              | `herdr-app`, `herdr-dev`                  | [Herdr](https://herdr.dev/) terminal agent workspace    |
+| `kilocode` | Kilo Code CLI | `kilo`, `kilo-cli` | Kilo Code terminal coding agent CLI |
+| `kimi-cli` | Kimi Code CLI | `kimi`, `kimi-code` | Moonshot AI Kimi Code CLI agent (incl. legacy `kimi-cli`) |
+| `kiro` | Kiro | `kiro-ide`, `aws-kiro` | AWS Kiro AI IDE |
+| `kiro-cli` | Kiro CLI | `amazon-q`, `q-cli`, `amazon-q-cli` | AWS Kiro CLI agent (incl. legacy Amazon Q Developer CLI) |
+| `openclaw` | OpenClaw | `clawdbot`, `moltbot` | OpenClaw personal & coding AI agent (incl. legacy Clawdbot/Moltbot) |
 | `opencode`    | OpenCode           | `open-code`, `opencode-ai`                | OpenCode terminal coding agent                          |
+| `openhands` | OpenHands | `opendevin`, `openhands-cli` | OpenHands AI software development agent CLI (formerly OpenDevin) |
 | `orca`        | Orca               | `orca-ide`, `orca-dev`                    | [Orca](https://orca.dev/) Agent Development Environment |
-| `windsurf`    | Windsurf           | `codeium`, `codeium-windsurf`             | Windsurf (formerly Codeium) AI IDE                     |
+| `pi` | Pi | `pi-coding-agent`, `pi-cli` | Pi terminal coding agent (incl. legacy `@mariozechner/pi-coding-agent`) |
+| `plandex` | Plandex | `plandex-cli` | Plandex open-source terminal AI coding engine |
+| `qoder` | Qoder | `qoder-ide`, `qoderwork` | Alibaba Qoder AI IDE and QoderWork companion |
+| `qwen-code` | Qwen Code | `qwen`, `qwen-cli` | Alibaba Qwen Code terminal coding agent |
+| `superset` | Superset | `superset-sh`, `paradev` | Superset (Paradev) parallel AI coding agent workspace manager |
+| `trae` | Trae | `trae-ide`, `trae-cn` | ByteDance Trae AI IDE (international and China editions) |
+| `vibe` | Mistral Vibe | `mistral-vibe`, `vibe-cli` | Mistral AI Vibe terminal coding agent |
+| `vibe-kanban` | Vibe Kanban | `vibekanban`, `bloop-vibe-kanban` | Bloop Vibe Kanban multi-agent orchestration workspace |
+| `void` | Void | `void-editor`, `void-ide` | Void open-source AI code editor |
+| `warp` | Warp | `warp-terminal`, `warp-preview` | Warp Agentic Development Environment and AI terminal |
+| `windsurf`    | Windsurf           | `codeium`, `codeium-windsurf`             | Windsurf (formerly Codeium) AI IDE                      |
+| `zed` | Zed | `zed-editor`, `zed-ide` | Zed code editor with built-in AI coding agent |
 
 Run `clean-agents list` to see all built-in and custom rules loaded on your machine.
 
@@ -41,7 +69,7 @@ Run `clean-agents list` to see all built-in and custom rules loaded on your mach
 
 ### Option 1: Prebuilt Binary (Recommended)
 
-Download the archive for your OS and architecture from [GitHub Releases](https://github.com/fuhanxi/clean-agents/releases) (`darwin/arm64`, `darwin/amd64`, `linux/amd64`, `linux/arm64`, `windows/amd64`, `windows/arm64`).
+Download the archive for your OS and architecture from [GitHub Releases](https://github.com/hfudev/clean-agents/releases) (`darwin/arm64`, `darwin/amd64`, `linux/amd64`, `linux/arm64`, `windows/amd64`, `windows/arm64`).
 
 For example, on macOS (Apple Silicon):
 
@@ -57,13 +85,13 @@ clean-agents version
 Requires Go installed locally:
 
 ```bash
-go install github.com/fuhanxi/clean-agents/cmd/clean-agents@latest
+go install github.com/hfudev/clean-agents/cmd/clean-agents@latest
 ```
 
 ### Option 3: Build from Source
 
 ```bash
-git clone https://github.com/fuhanxi/clean-agents.git
+git clone https://github.com/hfudev/clean-agents.git
 cd clean-agents
 make build     # builds ./clean-agents
 make install   # installs to GOPATH/bin

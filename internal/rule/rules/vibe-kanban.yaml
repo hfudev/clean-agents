@@ -1,0 +1,33 @@
+id: vibe-kanban
+name: Vibe Kanban
+aliases:
+  - vibekanban
+  - bloop-vibe-kanban
+description: Bloop Vibe Kanban multi-agent orchestration workspace
+packages:
+  - manager: npm
+    name: vibe-kanban
+  - manager: pnpm
+    name: vibe-kanban
+  - manager: bun
+    name: vibe-kanban
+  - manager: binary
+    name: "~/.local/bin/vibe-kanban"
+paths:
+  - path: "~/.cache/vibe-kanban"
+    tier: cache
+  - path: "~/Library/Caches/ai.bloop.vibe-kanban*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/ai.bloop.vibe-kanban"
+    tier: data
+    os: [darwin]
+  - path: "~/.local/share/vibe-kanban"
+    tier: data
+    os: [linux]
+  - path: "~/.config/vibe-kanban"
+    tier: config
+shell_patterns:
+  - "vibe-kanban"
+process_names:
+  - vibe-kanban

@@ -1,0 +1,72 @@
+id: kiro-cli
+name: Kiro CLI
+aliases:
+  - amazon-q
+  - q-cli
+  - amazon-q-cli
+description: AWS Kiro CLI agent (including legacy Amazon Q Developer CLI packages and paths)
+packages:
+  - manager: brew-cask
+    name: kiro-cli
+  - manager: brew
+    name: kiro-cli
+  - manager: brew-cask
+    name: amazon-q
+    legacy: true
+    note: legacy Amazon Q Developer CLI cask
+  - manager: brew
+    name: amazon-q
+    legacy: true
+    note: legacy Amazon Q Developer CLI formula
+  - manager: binary
+    name: "~/.local/bin/kiro-cli"
+  - manager: binary
+    name: "~/.local/bin/q"
+    legacy: true
+    note: legacy Amazon Q CLI binary
+paths:
+  - path: "~/.cache/kiro-cli"
+    tier: cache
+  - path: "~/.cache/amazon-q"
+    tier: cache
+    legacy: true
+    note: legacy Amazon Q cache directory
+  - path: "~/Library/Caches/amazon-q"
+    tier: cache
+    os: [darwin]
+    legacy: true
+    note: legacy Amazon Q macOS cache
+  - path: "~/.local/share/kiro-cli"
+    tier: data
+  - path: "~/.local/state/kiro-cli"
+    tier: data
+  - path: "~/Library/Application Support/amazon-q"
+    tier: data
+    os: [darwin]
+    legacy: true
+    note: legacy Amazon Q macOS data directory
+  - path: "~/.local/share/amazon-q"
+    tier: data
+    os: [linux]
+    legacy: true
+    note: legacy Amazon Q Linux data directory
+  - path: "~/.kiro/settings"
+    tier: config
+  - path: "~/.kiro"
+    tier: config
+  - path: "~/.amazonq"
+    tier: config
+    legacy: true
+    note: legacy Amazon Q config directory
+  - path: "~/.aws/amazonq"
+    tier: config
+    legacy: true
+    note: legacy AWS Amazon Q config directory
+shell_patterns:
+  - "kiro-cli"
+  - "amazon-q"
+  - "q/shell"
+process_names:
+  - kiro-cli
+  - qchat
+  - qterm

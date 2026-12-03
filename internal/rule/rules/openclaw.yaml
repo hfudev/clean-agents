@@ -1,0 +1,74 @@
+id: openclaw
+name: OpenClaw
+aliases:
+  - clawdbot
+  - moltbot
+description: OpenClaw personal and coding AI agent (including legacy Clawdbot and Moltbot packages/paths)
+packages:
+  - manager: npm
+    name: openclaw
+  - manager: pnpm
+    name: openclaw
+  - manager: bun
+    name: openclaw
+  - manager: npm
+    name: clawdbot
+    legacy: true
+    note: legacy Clawdbot npm package
+  - manager: npm
+    name: moltbot
+    legacy: true
+    note: legacy Moltbot npm package
+  - manager: pnpm
+    name: clawdbot
+    legacy: true
+    note: legacy Clawdbot pnpm package
+  - manager: pnpm
+    name: moltbot
+    legacy: true
+    note: legacy Moltbot pnpm package
+  - manager: bun
+    name: clawdbot
+    legacy: true
+    note: legacy Clawdbot bun package
+  - manager: bun
+    name: moltbot
+    legacy: true
+    note: legacy Moltbot bun package
+  - manager: app
+    name: "/Applications/OpenClaw.app"
+  - manager: binary
+    name: "~/.local/bin/openclaw"
+paths:
+  - path: "~/.openclaw/logs"
+    tier: cache
+  - path: "~/.openclaw/cache"
+    tier: cache
+  - path: "~/.cache/openclaw"
+    tier: cache
+  - path: "~/.openclaw/sessions"
+    tier: data
+  - path: "~/.openclaw/workspace"
+    tier: data
+  - path: "~/.openclaw/config.json"
+    tier: config
+  - path: "~/.openclaw"
+    tier: config
+  - path: "~/.clawdbot"
+    tier: config
+    legacy: true
+    note: legacy Clawdbot home directory
+  - path: "~/.moltbot"
+    tier: config
+    legacy: true
+    note: legacy Moltbot home directory
+shell_patterns:
+  - "OPENCLAW_HOME"
+  - "OPENCLAW_CONFIG_PATH"
+  - "clawdbot"
+  - "moltbot"
+process_names:
+  - openclaw
+  - OpenClaw
+  - clawdbot
+  - moltbot

@@ -1,0 +1,44 @@
+id: qwen-code
+name: Qwen Code
+aliases:
+  - qwen
+  - qwen-cli
+description: Alibaba Qwen Code terminal coding agent
+packages:
+  - manager: npm
+    name: "@qwen-code/qwen-code"
+  - manager: pnpm
+    name: "@qwen-code/qwen-code"
+  - manager: bun
+    name: "@qwen-code/qwen-code"
+  - manager: binary
+    name: "~/.local/bin/qwen"
+  - manager: binary
+    name: "/usr/local/bin/qwen"
+paths:
+  - path: "~/.qwen/tmp"
+    tier: cache
+  - path: "~/.qwen/cache"
+    tier: cache
+  - path: "~/.qwen/logs"
+    tier: cache
+  - path: "~/.cache/qwen-code"
+    tier: cache
+  - path: "~/.qwen/history"
+    tier: data
+  - path: "~/.qwen/sessions"
+    tier: data
+  - path: "~/.local/share/qwen-code"
+    tier: data
+  - path: "~/.qwen/settings.json"
+    tier: config
+  - path: "~/.qwen/oauth_creds.json"
+    tier: config
+  - path: "~/.qwen"
+    tier: config
+shell_patterns:
+  - "DASHSCOPE_API_KEY"
+  - "QWEN_API_KEY"
+  - "qwen-code"
+process_names:
+  - qwen

@@ -1,0 +1,51 @@
+id: zed
+name: Zed
+aliases:
+  - zed-editor
+  - zed-ide
+description: Zed code editor with built-in AI coding agent
+packages:
+  - manager: brew-cask
+    name: zed
+  - manager: brew-cask
+    name: zed@preview
+  - manager: app
+    name: "/Applications/Zed.app"
+  - manager: app
+    name: "/Applications/Zed Preview.app"
+  - manager: binary
+    name: "/usr/local/bin/zed"
+  - manager: binary
+    name: "~/.local/bin/zed"
+paths:
+  - path: "~/Library/Caches/Zed"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Caches/dev.zed.Zed*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Zed"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/dev.zed.Zed*.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/.cache/zed"
+    tier: cache
+    os: [linux]
+  - path: "~/Library/Application Support/Zed"
+    tier: data
+    os: [darwin]
+  - path: "~/.local/share/zed"
+    tier: data
+    os: [linux]
+  - path: "~/Library/Preferences/dev.zed.Zed*.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.config/zed"
+    tier: config
+shell_patterns:
+  - "/Applications/Zed.app"
+process_names:
+  - zed
+  - Zed

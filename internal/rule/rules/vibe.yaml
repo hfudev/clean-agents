@@ -1,0 +1,35 @@
+id: vibe
+name: Mistral Vibe
+aliases:
+  - mistral-vibe
+  - vibe-cli
+description: Mistral AI Vibe terminal coding agent
+packages:
+  - manager: uv
+    name: mistral-vibe
+  - manager: pipx
+    name: mistral-vibe
+  - manager: binary
+    name: "~/.local/bin/vibe"
+paths:
+  - path: "~/.vibe/logs"
+    tier: cache
+  - path: "~/.vibe/cache"
+    tier: cache
+  - path: "~/.cache/mistral-vibe"
+    tier: cache
+  - path: "~/.vibe/sessions"
+    tier: data
+  - path: "~/.vibe/history"
+    tier: data
+  - path: "~/.vibe/config.toml"
+    tier: config
+  - path: "~/.vibe/.env"
+    tier: config
+  - path: "~/.vibe"
+    tier: config
+shell_patterns:
+  - "MISTRAL_API_KEY"
+  - "VIBE_HOME"
+process_names:
+  - vibe

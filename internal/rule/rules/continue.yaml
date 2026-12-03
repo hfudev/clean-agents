@@ -1,0 +1,38 @@
+id: continue
+name: Continue CLI
+aliases:
+  - cn
+  - continue-cli
+description: Continue.dev terminal coding agent CLI and shared ~/.continue config
+packages:
+  - manager: npm
+    name: "@continuedev/cli"
+  - manager: pnpm
+    name: "@continuedev/cli"
+  - manager: bun
+    name: "@continuedev/cli"
+  - manager: binary
+    name: "~/.local/bin/cn"
+paths:
+  - path: "~/.continue/logs"
+    tier: cache
+  - path: "~/.continue/index"
+    tier: cache
+    note: codebase embeddings and index cache
+  - path: "~/.continue/dev_data"
+    tier: data
+  - path: "~/.continue/sessions"
+    tier: data
+  - path: "~/.continue/config.yaml"
+    tier: config
+  - path: "~/.continue/config.json"
+    tier: config
+    legacy: true
+    note: legacy JSON config format
+  - path: "~/.continue"
+    tier: config
+shell_patterns:
+  - "CONTINUE_GLOBAL_DIR"
+  - "CONTINUE_API_KEY"
+process_names:
+  - cn
