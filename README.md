@@ -44,6 +44,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `qwen-code` | Qwen Code | `qwen`, `qwen-cli` | Alibaba Qwen Code terminal coding agent |
 | `vibe` | Mistral Vibe | `mistral-vibe`, `vibe-cli` | Mistral AI Vibe terminal coding agent |
 | `windsurf`    | Windsurf           | `codeium`, `codeium-windsurf`             | Windsurf (formerly Codeium) AI IDE                      |
+| `zed` | Zed | `zed-editor`, `zed-ide` | Zed code editor with built-in AI coding agent |
 
 Run `clean-agents list` to see all built-in and custom rules loaded on your machine.
 
