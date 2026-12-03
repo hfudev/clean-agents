@@ -11,20 +11,30 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 - **Safe by default**: moves removed files to Trash instead of `rm -rf` (use `--permanent` to delete directly), supports `--dry-run`, warns when agent processes are still running, and blocks protected system/home directories.
 - **Declarative YAML rules**: built-in rules embedded into a single binary, extensible via `~/.config/clean-agents/rules/*.yaml`.
 
-## Built-in Agents
+## What Is Supported
 
-| ID | Name | Aliases |
-| --- | --- | --- |
-| `aider` | Aider | `aider-chat` |
-| `claude-code` | Claude Code | `claude` |
-| `codex` | OpenAI Codex CLI | `openai-codex` |
-| `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` |
-| `cursor` | Cursor | `cursor-ide`, `cursor-agent` |
-| `gemini-cli` | Gemini CLI | `gemini`, `google-gemini-cli` |
-| `opencode` | OpenCode | `open-code`, `opencode-ai` |
-| `windsurf` | Windsurf | `codeium-windsurf` |
+### Built-in Agents
+
+| ID            | Name               | Aliases                                   | Description                                            |
+| ------------- | ------------------ | ----------------------------------------- | ------------------------------------------------------ |
+| `aider`       | Aider              | `aider-chat`                              | Aider AI pair programming CLI                          |
+| `claude-code` | Claude Code        | `claude`, `cc`                            | Anthropic Claude Code CLI agent                        |
+| `codex`       | OpenAI Codex CLI   | `openai-codex`, `codex-cli`               | OpenAI Codex terminal coding agent                     |
+| `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` | GitHub Copilot CLI (incl. legacy `gh-copilot`)         |
+| `cursor`      | Cursor             | `cursor-ide`, `cursor-agent`              | Cursor AI IDE and CLI agent                            |
+| `gemini-cli`  | Gemini CLI         | `gemini`, `google-gemini-cli`             | Google Gemini CLI (incl. renamed/legacy packages)      |
+| `opencode`    | OpenCode           | `open-code`, `opencode-ai`                | OpenCode terminal coding agent                         |
+| `orca`        | Orca               | `orca-ide`, `orca-dev`                    | [Orca](https://orca.dev/) Agent Development Environment |
+| `windsurf`    | Windsurf           | `codeium`, `codeium-windsurf`             | Windsurf (formerly Codeium) AI IDE                     |
 
 Run `clean-agents list` to see all built-in and custom rules loaded on your machine.
+
+### Package Managers & Cleanup Scope
+
+- **Package managers**: `brew`, `brew-cask`, `npm`, `pnpm`, `bun`, `uv`, `pipx`, `cargo`, standalone binaries, and macOS `.app` bundles.
+- **Cleanup tiers**: `cache` (logs/caches, default in `clean`), `data` (sessions/history/databases, `--include-data`), and `config` (settings/credentials/skills, `--purge`).
+- **Diagnostics (`doctor`)**: shell RC entries (`~/.zshrc`, `~/.bashrc`, etc., read-only), running agent processes, and stale git worktrees / temporary repo artifacts.
+- **Platforms**: macOS (`arm64`/`amd64`), Linux (`amd64`/`arm64`), and Windows (`amd64`/`arm64`).
 
 ## Installation
 
@@ -77,14 +87,14 @@ clean-agents uninstall
 
 #### TUI Keybindings
 
-| Key | Action |
-| --- | --- |
-| `↑` / `↓` or `k` / `j` | Move cursor |
-| `Space` | Toggle selection (multi-select) |
-| `a` | Select all / deselect all |
-| `Enter` | Next step / confirm |
-| `Backspace` / `Esc` | Go back to previous step (or quit from step 1) |
-| `q` / `Ctrl+C` | Quit without making changes |
+| Key                    | Action                                         |
+| ---------------------- | ---------------------------------------------- |
+| `↑` / `↓` or `k` / `j` | Move cursor                                    |
+| `Space`                | Toggle selection (multi-select)                |
+| `a`                    | Select all / deselect all                      |
+| `Enter`                | Next step / confirm                            |
+| `Backspace` / `Esc`    | Go back to previous step (or quit from step 1) |
+| `q` / `Ctrl+C`         | Quit without making changes                    |
 
 > **Tip**: In `clean` mode, `cache` paths are pre-checked by default while `data` and `config` paths are shown unchecked so you can toggle any of them with `Space`. Pass `--include-data` or `--purge` to pre-check additional tiers, or `--permanent` to delete directly instead of moving to Trash.
 

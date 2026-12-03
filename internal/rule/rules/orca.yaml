@@ -1,0 +1,95 @@
+id: orca
+name: Orca
+aliases:
+  - orca-ide
+  - orca-dev
+description: Orca Agent Development Environment (orca.dev)
+packages:
+  - manager: brew-cask
+    name: stablyai/orca/orca
+  - manager: app
+    name: "/Applications/Orca.app"
+  - manager: binary
+    name: "~/.local/bin/orca"
+  - manager: binary
+    name: "/usr/local/bin/orca"
+  - manager: binary
+    name: "~/.local/bin/orca-ide"
+  - manager: binary
+    name: "/usr/local/bin/orca-ide"
+paths:
+  - path: "~/Library/Caches/orca"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Caches/com.stablyai.orca*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/orca"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/com.stablyai.orca.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/orca/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/orca/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/orca/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/orca/GPUPersistentCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/orca/DawnGraphiteCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/orca/DawnWebGPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/orca/GraphiteDawnCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/orca/Crashpad"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/orca/logs"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/orca"
+    tier: data
+    os: [darwin]
+  - path: "~/Library/Preferences/com.stablyai.orca.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.cache/orca"
+    tier: cache
+    os: [linux]
+  - path: "~/.config/orca/Cache"
+    tier: cache
+    os: [linux]
+  - path: "~/.config/orca/Code Cache"
+    tier: cache
+    os: [linux]
+  - path: "~/.config/orca/GPUCache"
+    tier: cache
+    os: [linux]
+  - path: "~/.config/orca/logs"
+    tier: cache
+    os: [linux]
+  - path: "~/.local/share/orca"
+    tier: data
+    os: [linux]
+  - path: "~/.config/orca"
+    tier: config
+    os: [linux]
+  - path: "~/.orca"
+    tier: config
+shell_patterns:
+  - "orca-ide"
+  - "/Applications/Orca.app"
+  - ".orca"
+process_names:
+  - Orca
+  - orca-ide

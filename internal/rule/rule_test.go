@@ -32,6 +32,11 @@ func TestLoadAllAndFind(t *testing.T) {
 	if !hasLegacy {
 		t.Fatal("expected gemini-cli rule to include legacy/renamed package specs")
 	}
+
+	orcaRule, ok := rule.Find(rules, "orca-ide")
+	if !ok || orcaRule.ID != "orca" {
+		t.Fatalf("expected alias 'orca-ide' to resolve to 'orca', got %v (%v)", orcaRule.ID, ok)
+	}
 }
 
 func TestCustomRuleOverride(t *testing.T) {
