@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"os"
 	"strings"
-	"text/tabwriter"
 
 	"github.com/fuhanxi/clean-agents/internal/cleaner"
 	"github.com/fuhanxi/clean-agents/internal/pkgmgr"
@@ -46,33 +45,18 @@ func main() {
 	case "uninstall":
 		os.Exit(runClean(home, args, cleaner.ModeUninstall))
 	case "version", "-v", "--version":
-		fmt.Printf("clean-agents %s\n", version)
+		fmt.Print(tui.RenderVersion(version))
 	case "help", "-h", "--help":
 		usage()
 	default:
-		fmt.Fprintf(os.Stderr, "unknown command: %s\n\n", cmd)
+		fmt.Fprintf(os.Stderr, "unknown command: %s\n", cmd)
 		usage()
 		os.Exit(2)
 	}
 }
 
 func usage() {
-	fmt.Print(`clean-agents — uninstall AI coding agents via package managers first and clean residual files
-
-Usage:
-  clean-agents list [--json]
-  clean-agents scan [agent...] [--all] [--check-shell] [--check-processes] [--repo <dir>] [--json]
-  clean-agents doctor [agent...] [--repo <dir>] [--json]
-  clean-agents clean [agent...] [--include-data] [--purge] [--dry-run] [--yes] [--permanent] [--json]
-  clean-agents uninstall [agent...] [--purge] [--dry-run] [--yes] [--permanent] [--json]
-  clean-agents version
-
-Notes:
-  - In a terminal without --yes/--dry-run/--json, clean and uninstall open an interactive TUI.
-  - By default, clean/uninstall moves files to Trash (use --permanent to delete directly).
-  - Use --dry-run to preview actions without modifying anything.
-  - Custom YAML rules are loaded from ~/.config/clean-agents/rules/*.yaml.
-`)
+	fmt.Print(tui.RenderUsage(version))
 }
 
 func loadRules(home string) ([]rule.Rule, error) {
@@ -135,12 +119,7 @@ func runList(home string, args []string) int {
 		return 0
 	}
 
-	tw := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(tw, "ID\tNAME\tALIASES\tDESCRIPTION")
-	for _, r := range rules {
-		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\n", r.ID, r.Name, strings.Join(r.Aliases, ", "), r.Description)
-	}
-	_ = tw.Flush()
+	fmt.Print(tui.RenderList(rules))
 	return 0
 }
 
@@ -198,81 +177,7 @@ func runScan(home string, args []string, doctor bool) int {
 		return 0
 	}
 
-	if len(reports) == 0 && repoRep == nil {
-		fmt.Println("No installed agents or residual files detected.")
-		return 0
-	}
-
-	var grandTotal int64
-	for _, rep := range reports {
-		grandTotal += rep.TotalSize
-		fmt.Printf("== %s (%s) — %s ==\n", rep.Name, rep.ID, formatBytes(rep.TotalSize))
-		if len(rep.Packages) > 0 {
-			fmt.Println("  Packages:")
-			for _, p := range rep.Packages {
-				tag := ""
-				if p.Legacy {
-					tag = " [legacy]"
-				}
-				if p.Location != "" {
-					fmt.Printf("    [%s] %s (%s)%s\n", p.Manager, p.Name, p.Location, tag)
-				} else {
-					fmt.Printf("    [%s] %s -> %s%s\n", p.Manager, p.Name, strings.Join(p.Uninstall, " "), tag)
-				}
-			}
-		}
-		if len(rep.Paths) > 0 {
-			fmt.Println("  Files:")
-			for _, p := range rep.Paths {
-				tag := ""
-				if p.Legacy {
-					tag = " [legacy]"
-				}
-				fmt.Printf("    [%-6s] %8s  %s%s\n", p.Tier, formatBytes(p.Size), p.Path, tag)
-			}
-		}
-		if len(rep.ShellHits) > 0 {
-			fmt.Println("  Shell RC References (read-only):")
-			for _, h := range rep.ShellHits {
-				fmt.Printf("    %s:%d: %s\n", h.File, h.Line, h.Text)
-			}
-		}
-		if len(rep.Processes) > 0 {
-			fmt.Println("  Running Processes:")
-			for _, pr := range rep.Processes {
-				fmt.Printf("    PID %d: %s\n", pr.PID, pr.Command)
-			}
-		}
-		if !rep.HasAnything() {
-			fmt.Println("  (clean — nothing detected)")
-		}
-		fmt.Println()
-	}
-
-	if repoRep != nil {
-		fmt.Printf("== Repository: %s ==\n", repoRep.RepoPath)
-		if len(repoRep.StaleWorktrees) > 0 {
-			fmt.Println("  Stale/Agent Worktrees:")
-			for _, wt := range repoRep.StaleWorktrees {
-				fmt.Printf("    %s\n", wt)
-			}
-		}
-		if len(repoRep.TempArtifacts) > 0 {
-			fmt.Println("  Temp Artifacts:")
-			for _, f := range repoRep.TempArtifacts {
-				fmt.Printf("    %s\n", f)
-			}
-		}
-		if len(repoRep.ProtectedFiles) > 0 {
-			fmt.Println("  Protected User Assets (never auto-removed):")
-			for _, f := range repoRep.ProtectedFiles {
-				fmt.Printf("    %s\n", f)
-			}
-		}
-		fmt.Println()
-	}
-
-	fmt.Printf("Total residual disk usage: %s\n", formatBytes(grandTotal))
+	fmt.Print(tui.RenderScan(reports, repoRep, home, doctor))
 	return 0
 }
 
@@ -329,7 +234,7 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 			}
 		}
 		if !hasActionable {
-			fmt.Println("Nothing to clean.")
+			fmt.Print(tui.RenderInfo("Nothing to clean."))
 			return 0
 		}
 
@@ -346,7 +251,7 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 			return 1
 		}
 		if !confirmed || len(selections) == 0 {
-			fmt.Println("Aborted.")
+			fmt.Print(tui.RenderInfo("Aborted."))
 			return 0
 		}
 
@@ -364,7 +269,7 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 				}
 			}
 		}
-		printResults(executed)
+		fmt.Print(tui.RenderResults(executed, home))
 		if hasErr {
 			return 1
 		}
@@ -385,7 +290,7 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 		if *asJSON {
 			printJSON(plan)
 		} else {
-			fmt.Println("Nothing to clean.")
+			fmt.Print(tui.RenderInfo("Nothing to clean."))
 		}
 		return 0
 	}
@@ -394,18 +299,18 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 		if *asJSON {
 			printJSON(plan)
 		} else {
-			printResults(plan)
+			fmt.Print(tui.RenderResults(plan, home))
 		}
 		return 0
 	}
 
 	if !*yes {
-		printResults(plan)
-		fmt.Printf("Proceed with %d action(s)? [y/N]: ", totalActions)
+		fmt.Print(tui.RenderResults(plan, home))
+		fmt.Printf("  Proceed with %d action(s)? [y/N]: ", totalActions)
 		line, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 		ans := strings.ToLower(strings.TrimSpace(line))
 		if ans != "y" && ans != "yes" {
-			fmt.Println("Aborted.")
+			fmt.Print(tui.RenderInfo("Aborted."))
 			return 0
 		}
 	}
@@ -428,7 +333,7 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 	if *asJSON {
 		printJSON(executed)
 	} else {
-		printResults(executed)
+		fmt.Print(tui.RenderResults(executed, home))
 	}
 	if hasErr {
 		return 1
@@ -436,42 +341,8 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 	return 0
 }
 
-func printResults(results []cleaner.Result) {
-	for _, res := range results {
-		prefix := "Executed"
-		if res.DryRun {
-			prefix = "Plan (dry-run)"
-		}
-		fmt.Printf("== %s: %s (%s) — %s ==\n", prefix, res.AgentName, res.AgentID, formatBytes(res.Freed))
-		for _, a := range res.Actions {
-			line := fmt.Sprintf("  [%-7s] %-8s %s", a.Status, a.Kind, a.Target)
-			if a.Detail != "" {
-				line += " (" + a.Detail + ")"
-			}
-			if a.Error != "" {
-				line += " ERROR: " + a.Error
-			}
-			fmt.Println(line)
-		}
-		fmt.Println()
-	}
-}
-
 func printJSON(v any) {
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")
 	_ = enc.Encode(v)
-}
-
-func formatBytes(b int64) string {
-	const unit = 1024
-	if b < unit {
-		return fmt.Sprintf("%d B", b)
-	}
-	div, exp := int64(unit), 0
-	for n := b / unit; n >= unit; n /= unit {
-		div *= unit
-		exp++
-	}
-	return fmt.Sprintf("%.1f %ciB", float64(b)/float64(div), "KMGTPE"[exp])
 }
