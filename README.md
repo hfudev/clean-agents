@@ -41,6 +41,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `orca`        | Orca               | `orca-ide`, `orca-dev`                    | [Orca](https://orca.dev/) Agent Development Environment |
 | `pi` | Pi | `pi-coding-agent`, `pi-cli` | Pi terminal coding agent (incl. legacy `@mariozechner/pi-coding-agent`) |
 | `plandex` | Plandex | `plandex-cli` | Plandex open-source terminal AI coding engine |
+| `qoder` | Qoder | `qoder-ide`, `qoderwork` | Alibaba Qoder AI IDE and QoderWork companion |
 | `qwen-code` | Qwen Code | `qwen`, `qwen-cli` | Alibaba Qwen Code terminal coding agent |
 | `trae` | Trae | `trae-ide`, `trae-cn` | ByteDance Trae AI IDE (international and China editions) |
 | `vibe` | Mistral Vibe | `mistral-vibe`, `vibe-cli` | Mistral AI Vibe terminal coding agent |

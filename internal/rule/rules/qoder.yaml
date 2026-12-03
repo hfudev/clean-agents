@@ -1,0 +1,54 @@
+id: qoder
+name: Qoder
+aliases:
+  - qoder-ide
+  - qoderwork
+description: Alibaba Qoder AI IDE and QoderWork companion
+packages:
+  - manager: brew-cask
+    name: qoder
+  - manager: app
+    name: "/Applications/Qoder.app"
+  - manager: app
+    name: "/Applications/QoderWork.app"
+  - manager: binary
+    name: "/usr/local/bin/qoder"
+  - manager: binary
+    name: "~/.local/bin/qoder"
+paths:
+  - path: "~/Library/Caches/com.qoder*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Qoder"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Qoder/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Qoder/CachedData"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Qoder/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Qoder/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Qoder"
+    tier: data
+    os: [darwin]
+  - path: "~/.qoder-work"
+    tier: data
+  - path: "~/.qoder/settings.json"
+    tier: config
+  - path: "~/.qoder"
+    tier: config
+  - path: "~/.qoder-cn"
+    tier: config
+shell_patterns:
+  - "/Applications/Qoder.app"
+  - "qoder"
+process_names:
+  - Qoder
+  - QoderWork
+  - qoder
