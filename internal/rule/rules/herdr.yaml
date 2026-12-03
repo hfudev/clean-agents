@@ -1,0 +1,62 @@
+id: herdr
+name: Herdr
+aliases:
+  - herdr-app
+  - herdr-dev
+description: Herdr terminal runtime and workspace manager for AI coding agents (herdr.dev)
+packages:
+  - manager: brew
+    name: herdr
+  - manager: brew-cask
+    name: herdr-app
+  - manager: cargo
+    name: herdr
+  - manager: app
+    name: "/Applications/Herdr.app"
+  - manager: binary
+    name: "~/.local/bin/herdr"
+  - manager: binary
+    name: "/usr/local/bin/herdr"
+paths:
+  - path: "~/.cache/herdr"
+    tier: cache
+  - path: "~/.config/herdr-app/telemetry"
+    tier: cache
+  - path: "~/.config/herdr-app/update-notes-media"
+    tier: cache
+  - path: "~/Library/Caches/dev.herdr.app*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Herdr"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/dev.herdr.app.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/.local/state/herdr"
+    tier: data
+  - path: "~/.local/share/herdr"
+    tier: data
+  - path: "~/.config/herdr/sessions"
+    tier: data
+  - path: "~/.config/herdr/session-snapshots"
+    tier: data
+  - path: "~/.config/herdr/session.json"
+    tier: data
+  - path: "~/.config/herdr-app/data"
+    tier: data
+  - path: "~/.config/herdr"
+    tier: config
+  - path: "~/.config/herdr-app"
+    tier: config
+  - path: "~/.herdr"
+    tier: config
+  - path: "~/Library/Preferences/dev.herdr.app.plist"
+    tier: config
+    os: [darwin]
+shell_patterns:
+  - "herdr"
+process_names:
+  - herdr
+  - Herdr
+  - herdr-app

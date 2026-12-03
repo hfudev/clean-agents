@@ -37,6 +37,11 @@ func TestLoadAllAndFind(t *testing.T) {
 	if !ok || orcaRule.ID != "orca" {
 		t.Fatalf("expected alias 'orca-ide' to resolve to 'orca', got %v (%v)", orcaRule.ID, ok)
 	}
+
+	herdrRule, ok := rule.Find(rules, "herdr-app")
+	if !ok || herdrRule.ID != "herdr" {
+		t.Fatalf("expected alias 'herdr-app' to resolve to 'herdr', got %v (%v)", herdrRule.ID, ok)
+	}
 }
 
 func TestCustomRuleOverride(t *testing.T) {
