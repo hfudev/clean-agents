@@ -1,0 +1,73 @@
+id: trae
+name: Trae
+aliases:
+  - trae-ide
+  - trae-cn
+description: ByteDance Trae AI IDE (international and China editions)
+packages:
+  - manager: brew-cask
+    name: trae
+  - manager: brew-cask
+    name: trae-cn
+  - manager: app
+    name: "/Applications/Trae.app"
+  - manager: app
+    name: "/Applications/Trae CN.app"
+  - manager: binary
+    name: "/usr/local/bin/trae"
+paths:
+  - path: "~/Library/Caches/com.trae.app*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Trae"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Trae CN"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/com.trae.app*.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Trae/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Trae/CachedData"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Trae/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Trae/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Trae CN/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Trae CN/CachedData"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Trae CN/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Trae CN/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Trae"
+    tier: data
+    os: [darwin]
+  - path: "~/Library/Application Support/Trae CN"
+    tier: data
+    os: [darwin]
+  - path: "~/Library/Preferences/com.trae.app*.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.trae"
+    tier: config
+  - path: "~/.trae-cn"
+    tier: config
+shell_patterns:
+  - "/Applications/Trae.app"
+  - "/Applications/Trae CN.app"
+process_names:
+  - Trae
+  - Trae CN

@@ -42,6 +42,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `pi` | Pi | `pi-coding-agent`, `pi-cli` | Pi terminal coding agent (incl. legacy `@mariozechner/pi-coding-agent`) |
 | `plandex` | Plandex | `plandex-cli` | Plandex open-source terminal AI coding engine |
 | `qwen-code` | Qwen Code | `qwen`, `qwen-cli` | Alibaba Qwen Code terminal coding agent |
+| `trae` | Trae | `trae-ide`, `trae-cn` | ByteDance Trae AI IDE (international and China editions) |
 | `vibe` | Mistral Vibe | `mistral-vibe`, `vibe-cli` | Mistral AI Vibe terminal coding agent |
 | `windsurf`    | Windsurf           | `codeium`, `codeium-windsurf`             | Windsurf (formerly Codeium) AI IDE                      |
 | `zed` | Zed | `zed-editor`, `zed-ide` | Zed code editor with built-in AI coding agent |
