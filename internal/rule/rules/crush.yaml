@@ -1,0 +1,39 @@
+id: crush
+name: Crush
+aliases:
+  - charm-crush
+  - crush-cli
+description: Charmbracelet Crush terminal AI coding agent
+packages:
+  - manager: brew
+    name: charmbracelet/tap/crush
+  - manager: brew
+    name: crush
+  - manager: npm
+    name: "@charmland/crush"
+  - manager: pnpm
+    name: "@charmland/crush"
+  - manager: bun
+    name: "@charmland/crush"
+  - manager: binary
+    name: "~/.local/bin/crush"
+  - manager: binary
+    name: "/usr/local/bin/crush"
+paths:
+  - path: "~/.cache/crush"
+    tier: cache
+  - path: "~/.local/share/crush"
+    tier: data
+  - path: "~/.local/state/crush"
+    tier: data
+  - path: "~/.config/crush/crushrc"
+    tier: config
+  - path: "~/.config/crush/crush.json"
+    tier: config
+  - path: "~/.config/crush"
+    tier: config
+shell_patterns:
+  - "CRUSH_CONFIG"
+  - "crush"
+process_names:
+  - crush

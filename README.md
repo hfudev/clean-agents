@@ -23,6 +23,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `claude-code` | Claude Code        | `claude`, `cc`                            | Anthropic Claude Code CLI agent                         |
 | `codex`       | OpenAI Codex CLI   | `openai-codex`, `codex-cli`               | OpenAI Codex terminal coding agent                      |
 | `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` | GitHub Copilot CLI (incl. legacy `gh-copilot`)          |
+| `crush` | Crush | `charm-crush`, `crush-cli` | Charmbracelet Crush terminal AI coding agent |
 | `cursor`      | Cursor             | `cursor-ide`, `cursor-agent`              | Cursor AI IDE and CLI agent                             |
 | `droid` | Factory Droid | `factory-droid`, `factory` | Factory AI Droid terminal coding agent |
 | `gemini-cli`  | Gemini CLI         | `gemini`, `google-gemini-cli`             | Google Gemini CLI (incl. renamed/legacy packages)       |
