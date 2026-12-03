@@ -1,0 +1,48 @@
+id: claude-desktop
+name: Claude Desktop
+aliases:
+  - claude-app
+description: Anthropic Claude Desktop application (MCP host and desktop client)
+packages:
+  - manager: brew-cask
+    name: claude
+  - manager: app
+    name: "/Applications/Claude.app"
+paths:
+  - path: "~/Library/Caches/com.anthropic.claudefordesktop*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Claude"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/com.anthropic.claudefordesktop.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Claude/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Claude/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Claude/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Claude/logs"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Claude"
+    tier: data
+    os: [darwin]
+  - path: "~/Library/Application Support/Claude/claude_desktop_config.json"
+    tier: config
+    os: [darwin]
+  - path: "~/Library/Preferences/com.anthropic.claudefordesktop.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.config/Claude"
+    tier: config
+    os: [linux]
+shell_patterns:
+  - "/Applications/Claude.app"
+process_names:
+  - Claude

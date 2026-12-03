@@ -22,6 +22,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `antigravity` | Antigravity | `agy`, `google-antigravity` | Google Antigravity AI IDE and `agy` CLI agent |
 | `auggie` | Auggie | `augment`, `augment-cli` | Augment Code Auggie CLI coding agent |
 | `claude-code` | Claude Code        | `claude`, `cc`                            | Anthropic Claude Code CLI agent                         |
+| `claude-desktop` | Claude Desktop | `claude-app` | Anthropic Claude Desktop application (MCP host) |
 | `cline` | Cline CLI | `cline-cli` | Cline autonomous coding agent CLI |
 | `codex`       | OpenAI Codex CLI   | `openai-codex`, `codex-cli`               | OpenAI Codex terminal coding agent                      |
 | `continue` | Continue CLI | `cn`, `continue-cli` | Continue.dev terminal coding agent CLI and `~/.continue` config |
