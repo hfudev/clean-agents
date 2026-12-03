@@ -1,0 +1,44 @@
+id: kilocode
+name: Kilo Code CLI
+aliases:
+  - kilo
+  - kilo-cli
+description: Kilo Code terminal coding agent CLI
+packages:
+  - manager: npm
+    name: "@kilocode/cli"
+  - manager: pnpm
+    name: "@kilocode/cli"
+  - manager: bun
+    name: "@kilocode/cli"
+  - manager: binary
+    name: "~/.local/bin/kilocode"
+  - manager: binary
+    name: "~/.local/bin/kilo"
+paths:
+  - path: "~/.cache/kilo"
+    tier: cache
+  - path: "~/.cache/kilocode"
+    tier: cache
+  - path: "~/.kilocode/logs"
+    tier: cache
+  - path: "~/.local/share/kilo"
+    tier: data
+  - path: "~/.local/state/kilo"
+    tier: data
+  - path: "~/.kilocode/sessions"
+    tier: data
+  - path: "~/.config/kilo/config.json"
+    tier: config
+  - path: "~/.config/kilo/kilo.jsonc"
+    tier: config
+  - path: "~/.config/kilo"
+    tier: config
+  - path: "~/.kilocode"
+    tier: config
+shell_patterns:
+  - "KILOCODE_API_KEY"
+  - "kilocode"
+process_names:
+  - kilocode
+  - kilo
