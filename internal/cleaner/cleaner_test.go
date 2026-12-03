@@ -179,3 +179,41 @@ func TestRunSelectionRemovesOnlyChosenPaths(t *testing.T) {
 		t.Fatalf("expected unselected dir to remain intact: %v", err)
 	}
 }
+
+func TestMoveToTrashHandlesSameBasenameCollisions(t *testing.T) {
+	home := t.TempDir()
+	trash := filepath.Join(home, ".Trash")
+	dirs := []string{
+		filepath.Join(home, ".cache", "opencode"),
+		filepath.Join(home, ".config", "opencode"),
+		filepath.Join(home, ".local", "share", "opencode"),
+		filepath.Join(home, ".local", "state", "opencode"),
+	}
+	var paths []scanner.FoundPath
+	for _, d := range dirs {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		paths = append(paths, scanner.FoundPath{Path: d, Tier: rule.TierData, IsDir: true})
+	}
+
+	res := cleaner.RunSelection(context.Background(), &fakeRunner{}, home, cleaner.Selection{
+		AgentID:   "opencode",
+		AgentName: "OpenCode",
+		Paths:     paths,
+	}, cleaner.Options{
+		Mode:     cleaner.ModeClean,
+		TrashDir: trash,
+	})
+
+	for _, a := range res.Actions {
+		if a.Status != "ok" {
+			t.Fatalf("expected all same-basename moves to succeed, got %+v", a)
+		}
+	}
+	for _, d := range dirs {
+		if _, err := os.Lstat(d); !os.IsNotExist(err) {
+			t.Fatalf("expected %s to be moved to trash", d)
+		}
+	}
+}

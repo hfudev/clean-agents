@@ -317,7 +317,14 @@ func moveToTrash(src, trashDir string) (string, error) {
 	base := filepath.Base(src)
 	dest := filepath.Join(trashDir, base)
 	if _, err := os.Lstat(dest); err == nil {
-		dest = filepath.Join(trashDir, fmt.Sprintf("%s-%s", base, time.Now().Format("20060102-150405.000")))
+		ts := time.Now().Format("20060102-150405.000")
+		dest = filepath.Join(trashDir, fmt.Sprintf("%s-%s", base, ts))
+		for i := 1; ; i++ {
+			if _, err := os.Lstat(dest); os.IsNotExist(err) {
+				break
+			}
+			dest = filepath.Join(trashDir, fmt.Sprintf("%s-%s-%d", base, ts, i))
+		}
 	}
 	if err := os.Rename(src, dest); err != nil {
 		return "", fmt.Errorf("move %s to trash: %w", src, err)
