@@ -1,0 +1,48 @@
+id: amp
+name: Amp
+aliases:
+  - ampcode
+  - sourcegraph-amp
+description: Sourcegraph Amp CLI coding agent (including legacy @sourcegraph/amp package)
+packages:
+  - manager: npm
+    name: "@ampcode/cli"
+  - manager: pnpm
+    name: "@ampcode/cli"
+  - manager: bun
+    name: "@ampcode/cli"
+  - manager: npm
+    name: "@sourcegraph/amp"
+    legacy: true
+    note: legacy Sourcegraph scoped npm package
+  - manager: pnpm
+    name: "@sourcegraph/amp"
+    legacy: true
+    note: legacy Sourcegraph scoped pnpm package
+  - manager: bun
+    name: "@sourcegraph/amp"
+    legacy: true
+    note: legacy Sourcegraph scoped bun package
+  - manager: binary
+    name: "~/.amp/bin/amp"
+  - manager: binary
+    name: "~/.local/bin/amp"
+paths:
+  - path: "~/.cache/amp"
+    tier: cache
+  - path: "~/.local/state/amp"
+    tier: data
+  - path: "~/.local/share/amp"
+    tier: data
+  - path: "~/.config/amp/settings.json"
+    tier: config
+  - path: "~/.config/amp"
+    tier: config
+  - path: "~/.amp"
+    tier: config
+shell_patterns:
+  - "AMP_API_KEY"
+  - "AMP_SETTINGS_FILE"
+  - ".amp/bin"
+process_names:
+  - amp

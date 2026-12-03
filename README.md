@@ -15,18 +15,19 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 
 ### Built-in Agents
 
-| ID            | Name               | Aliases                                   | Description                                            |
-| ------------- | ------------------ | ----------------------------------------- | ------------------------------------------------------ |
-| `aider`       | Aider              | `aider-chat`                              | Aider AI pair programming CLI                          |
-| `claude-code` | Claude Code        | `claude`, `cc`                            | Anthropic Claude Code CLI agent                        |
-| `codex`       | OpenAI Codex CLI   | `openai-codex`, `codex-cli`               | OpenAI Codex terminal coding agent                     |
-| `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` | GitHub Copilot CLI (incl. legacy `gh-copilot`)         |
-| `cursor`      | Cursor             | `cursor-ide`, `cursor-agent`              | Cursor AI IDE and CLI agent                            |
+| ID            | Name               | Aliases                                   | Description                                             |
+| ------------- | ------------------ | ----------------------------------------- | ------------------------------------------------------- |
+| `aider`       | Aider              | `aider-chat`                              | Aider AI pair programming CLI                           |
+| `amp` | Amp | `ampcode`, `sourcegraph-amp` | Sourcegraph Amp CLI coding agent (incl. legacy `@sourcegraph/amp`) |
+| `claude-code` | Claude Code        | `claude`, `cc`                            | Anthropic Claude Code CLI agent                         |
+| `codex`       | OpenAI Codex CLI   | `openai-codex`, `codex-cli`               | OpenAI Codex terminal coding agent                      |
+| `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` | GitHub Copilot CLI (incl. legacy `gh-copilot`)          |
+| `cursor`      | Cursor             | `cursor-ide`, `cursor-agent`              | Cursor AI IDE and CLI agent                             |
 | `gemini-cli`  | Gemini CLI         | `gemini`, `google-gemini-cli`             | Google Gemini CLI (incl. renamed/legacy packages)       |
 | `herdr`       | Herdr              | `herdr-app`, `herdr-dev`                  | [Herdr](https://herdr.dev/) terminal agent workspace    |
 | `opencode`    | OpenCode           | `open-code`, `opencode-ai`                | OpenCode terminal coding agent                          |
 | `orca`        | Orca               | `orca-ide`, `orca-dev`                    | [Orca](https://orca.dev/) Agent Development Environment |
-| `windsurf`    | Windsurf           | `codeium`, `codeium-windsurf`             | Windsurf (formerly Codeium) AI IDE                     |
+| `windsurf`    | Windsurf           | `codeium`, `codeium-windsurf`             | Windsurf (formerly Codeium) AI IDE                      |
 
 Run `clean-agents list` to see all built-in and custom rules loaded on your machine.
 
@@ -41,7 +42,7 @@ Run `clean-agents list` to see all built-in and custom rules loaded on your mach
 
 ### Option 1: Prebuilt Binary (Recommended)
 
-Download the archive for your OS and architecture from [GitHub Releases](https://github.com/fuhanxi/clean-agents/releases) (`darwin/arm64`, `darwin/amd64`, `linux/amd64`, `linux/arm64`, `windows/amd64`, `windows/arm64`).
+Download the archive for your OS and architecture from [GitHub Releases](https://github.com/hfudev/clean-agents/releases) (`darwin/arm64`, `darwin/amd64`, `linux/amd64`, `linux/arm64`, `windows/amd64`, `windows/arm64`).
 
 For example, on macOS (Apple Silicon):
 
@@ -57,13 +58,13 @@ clean-agents version
 Requires Go installed locally:
 
 ```bash
-go install github.com/fuhanxi/clean-agents/cmd/clean-agents@latest
+go install github.com/hfudev/clean-agents/cmd/clean-agents@latest
 ```
 
 ### Option 3: Build from Source
 
 ```bash
-git clone https://github.com/fuhanxi/clean-agents.git
+git clone https://github.com/hfudev/clean-agents.git
 cd clean-agents
 make build     # builds ./clean-agents
 make install   # installs to GOPATH/bin
