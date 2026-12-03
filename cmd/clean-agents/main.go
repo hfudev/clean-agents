@@ -26,7 +26,7 @@ func main() {
 
 	home, err := os.UserHomeDir()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error: cannot resolve home directory: %v\n", err)
+		fmt.Fprint(os.Stderr, tui.RenderError(fmt.Sprintf("cannot resolve home directory: %v", err)))
 		os.Exit(1)
 	}
 
@@ -49,7 +49,7 @@ func main() {
 	case "help", "-h", "--help":
 		usage()
 	default:
-		fmt.Fprintf(os.Stderr, "unknown command: %s\n", cmd)
+		fmt.Fprint(os.Stderr, tui.RenderError(fmt.Sprintf("unknown command: %s", cmd)))
 		usage()
 		os.Exit(2)
 	}
@@ -111,7 +111,7 @@ func runList(home string, args []string) int {
 
 	rules, err := loadRules(home)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error: %v\n", err)
+		fmt.Fprint(os.Stderr, tui.RenderError(err.Error()))
 		return 1
 	}
 	if *asJSON {
@@ -141,12 +141,12 @@ func runScan(home string, args []string, doctor bool) int {
 
 	rules, err := loadRules(home)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error: %v\n", err)
+		fmt.Fprint(os.Stderr, tui.RenderError(err.Error()))
 		return 1
 	}
 	targets, err := resolveTargets(rules, posArgs)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error: %v\n", err)
+		fmt.Fprint(os.Stderr, tui.RenderError(err.Error()))
 		return 2
 	}
 
@@ -197,18 +197,18 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 	interactive := !*yes && !*asJSON && !*dryRun && tui.IsTerminal()
 
 	if mode == cleaner.ModeUninstall && len(posArgs) == 0 && !interactive {
-		fmt.Fprintln(os.Stderr, "error: uninstall requires at least one agent name (e.g. 'clean-agents uninstall gemini-cli')")
+		fmt.Fprint(os.Stderr, tui.RenderError("uninstall requires at least one agent name (e.g. 'clean-agents uninstall gemini-cli')"))
 		return 2
 	}
 
 	rules, err := loadRules(home)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error: %v\n", err)
+		fmt.Fprint(os.Stderr, tui.RenderError(err.Error()))
 		return 1
 	}
 	targets, err := resolveTargets(rules, posArgs)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error: %v\n", err)
+		fmt.Fprint(os.Stderr, tui.RenderError(err.Error()))
 		return 2
 	}
 
@@ -247,7 +247,7 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 			Permanent:     *permanent,
 		})
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+			fmt.Fprint(os.Stderr, tui.RenderError(err.Error()))
 			return 1
 		}
 		if !confirmed || len(selections) == 0 {
@@ -306,7 +306,7 @@ func runClean(home string, args []string, mode cleaner.Mode) int {
 
 	if !*yes {
 		fmt.Print(tui.RenderResults(plan, home))
-		fmt.Printf("  Proceed with %d action(s)? [y/N]: ", totalActions)
+		fmt.Print(tui.RenderPrompt(fmt.Sprintf("Proceed with %d action(s)? [y/N]: ", totalActions)))
 		line, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 		ans := strings.ToLower(strings.TrimSpace(line))
 		if ans != "y" && ans != "yes" {

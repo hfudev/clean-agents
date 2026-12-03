@@ -7,6 +7,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 
 	"github.com/fuhanxi/clean-agents/internal/cleaner"
+	"github.com/fuhanxi/clean-agents/internal/pkgmgr"
 	"github.com/fuhanxi/clean-agents/internal/rule"
 	"github.com/fuhanxi/clean-agents/internal/scanner"
 	"github.com/fuhanxi/clean-agents/internal/tui"
@@ -151,5 +152,74 @@ func TestRunningProcessWarningShownInTUI(t *testing.T) {
 	m = sendKeys(m, " ", "enter", "enter")
 	if !strings.Contains(m.View(), "Running processes detected") {
 		t.Fatalf("expected running process warning on confirm screen, got:\n%s", m.View())
+	}
+}
+
+func TestMultiAgentItemsGroupedByAgent(t *testing.T) {
+	reports := []scanner.AgentReport{
+		{
+			ID:   "gemini-cli",
+			Name: "Gemini CLI",
+			Paths: []scanner.FoundPath{
+				{Path: "/home/u/.gemini/tmp", Tier: rule.TierCache, Size: 100, IsDir: true},
+			},
+		},
+		{
+			ID:   "codex",
+			Name: "Codex",
+			Paths: []scanner.FoundPath{
+				{Path: "/home/u/.codex/log", Tier: rule.TierCache, Size: 50, IsDir: true},
+			},
+		},
+	}
+
+	m := tui.NewModel(tui.Config{
+		Mode:         cleaner.ModeClean,
+		Home:         "/home/u",
+		Reports:      reports,
+		DefaultTiers: map[rule.Tier]bool{rule.TierCache: true},
+	})
+
+	// Select all agents and move to step 2.
+	m = sendKeys(m, "a", "enter")
+	view := m.View()
+	if !strings.Contains(view, "Gemini CLI") || !strings.Contains(view, "Codex") {
+		t.Fatalf("expected agent group headers in multi-agent item view, got:\n%s", view)
+	}
+	if !strings.Contains(view, "[cache    ]") {
+		t.Fatalf("expected fixed-width tier tag in item view, got:\n%s", view)
+	}
+}
+
+func TestStaticRenderersShareConsistentStyle(t *testing.T) {
+	reports := []scanner.AgentReport{
+		{
+			ID:        "codex",
+			Name:      "Codex",
+			TotalSize: 2048,
+			Packages: []pkgmgr.InstalledPkg{
+				{Manager: "npm", Name: "@openai/codex", Uninstall: []string{"npm", "uninstall", "-g", "@openai/codex"}},
+			},
+			Paths: []scanner.FoundPath{
+				{Path: "/home/u/.codex/log", Tier: rule.TierCache, Size: 2048, IsDir: true},
+			},
+		},
+	}
+
+	scanOut := tui.RenderScan(reports, nil, "/home/u", false)
+	for _, want := range []string{"clean-agents", "SCAN", "[npm      ]", "[cache    ]", "~/.codex/log/"} {
+		if !strings.Contains(scanOut, want) {
+			t.Fatalf("expected RenderScan to contain %q, got:\n%s", want, scanOut)
+		}
+	}
+
+	errOut := tui.RenderError("something failed")
+	if !strings.Contains(errOut, "ERROR") || !strings.Contains(errOut, "something failed") {
+		t.Fatalf("expected RenderError to contain ERROR and message, got:\n%s", errOut)
+	}
+
+	promptOut := tui.RenderPrompt("Proceed? [y/N]: ")
+	if !strings.Contains(promptOut, "Proceed? [y/N]: ") {
+		t.Fatalf("expected RenderPrompt to contain prompt text, got:\n%s", promptOut)
 	}
 }

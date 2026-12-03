@@ -4,36 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/charmbracelet/lipgloss"
-
 	"github.com/fuhanxi/clean-agents/internal/cleaner"
 	"github.com/fuhanxi/clean-agents/internal/rule"
 	"github.com/fuhanxi/clean-agents/internal/scanner"
 )
-
-var (
-	okBadgeStyle      = lipgloss.NewStyle().Bold(true).Foreground(colorGreen)
-	errBadgeStyle     = lipgloss.NewStyle().Bold(true).Foreground(colorRed)
-	planBadgeStyle    = lipgloss.NewStyle().Bold(true).Foreground(colorCyan)
-	skipBadgeStyle    = lipgloss.NewStyle().Foreground(colorMuted)
-	versionBadgeStyle = lipgloss.NewStyle().Foreground(colorCyan).Bold(true)
-	doneBadgeStyle    = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FFFFFF")).Background(colorGreen).Padding(0, 1)
-	dryBadgeStyle     = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FFFFFF")).Background(colorAmber).Padding(0, 1)
-	infoBadgeStyle    = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("#FFFFFF")).Background(colorCyan).Padding(0, 1)
-	sectionStyle      = lipgloss.NewStyle().Bold(true).Foreground(colorAccent)
-)
-
-func renderFrame(badge, content string) string {
-	header := appBadgeStyle.Render("clean-agents")
-	if badge != "" {
-		header += " " + badge
-	}
-	card := cardStyle.Render(strings.TrimRight(content, "\n"))
-	var b strings.Builder
-	b.WriteString("\n  " + header + "\n")
-	b.WriteString(lipgloss.NewStyle().MarginLeft(2).Render(card) + "\n")
-	return b.String()
-}
 
 // RenderVersion formats the version output in the shared visual style.
 func RenderVersion(version string) string {
@@ -45,43 +19,58 @@ func RenderInfo(msg string) string {
 	return "\n  " + appBadgeStyle.Render("clean-agents") + " " + dimStyle.Render("·") + " " + dimStyle.Render(msg) + "\n\n"
 }
 
-// RenderUsage formats the CLI help screen using the same Lip Gloss system as the TUI.
+// RenderError formats an error message in the shared visual style.
+func RenderError(msg string) string {
+	return "\n  " + appBadgeStyle.Render("clean-agents") + " " + dangerBadgeStyle.Render("ERROR") + " " + dangerStyle.Render(msg) + "\n\n"
+}
+
+// RenderPrompt formats a non-interactive confirmation prompt in the shared visual style.
+func RenderPrompt(msg string) string {
+	return "  " + cursorStyle.Render("▸ ") + boldStyle.Render(msg)
+}
+
+// RenderUsage formats the CLI help screen using the shared visual system.
 func RenderUsage(version string) string {
+	innerW := innerWidthFor(terminalWidth())
+
 	var b strings.Builder
-	b.WriteString(boldStyle.Render("Uninstall AI coding agents package-manager-first and clean residual files.") + "\n\n")
+	b.WriteString(boldStyle.Render("Package-manager-first uninstaller and residual cleaner for AI coding agents.") + "\n\n")
 
 	b.WriteString(sectionStyle.Render("Commands") + "\n")
 	cmds := [][2]string{
-		{"clean [agent...]", "Interactive TUI (or CLI) to clean residual files"},
-		{"uninstall [agent...]", "Uninstall via package manager first, then clean residuals"},
-		{"scan [agent...]", "Inspect installed packages and residual disk usage"},
-		{"doctor [agent...]", "Full check including shell rc, processes, and git worktrees"},
-		{"list", "List supported built-in and custom agent rules"},
+		{"clean [agent...]", "Interactive TUI (or CLI) to clean residuals"},
+		{"uninstall [agent...]", "Uninstall via package manager, then clean"},
+		{"scan [agent...]", "Inspect installed packages and disk usage"},
+		{"doctor [agent...]", "Full check: shell rc, processes, worktrees"},
+		{"list", "List built-in and custom agent rules"},
 		{"version", "Show version information"},
 	}
 	for _, c := range cmds {
-		fmt.Fprintf(&b, "  %s  %s\n", keyStyle.Render(fmt.Sprintf("%-22s", c[0])), descStyle.Render(c[1]))
+		fmt.Fprintf(&b, "  %s  %s\n", keyStyle.Render(fmt.Sprintf("%-20s", c[0])), descStyle.Render(c[1]))
 	}
 
 	b.WriteString("\n" + sectionStyle.Render("Common Flags") + "\n")
 	flags := [][2]string{
-		{"--include-data", "Pre-select/include data tier (session history/state)"},
-		{"--purge", "Pre-select/include config tier (settings/credentials)"},
+		{"--include-data", "Include data tier (session history/state)"},
+		{"--purge", "Include config tier (settings/credentials)"},
 		{"--dry-run", "Preview actions without modifying anything"},
-		{"--yes", "Skip interactive TUI and confirmation prompt"},
-		{"--permanent", "Delete permanently instead of moving to Trash"},
+		{"--yes", "Skip interactive TUI and confirmation"},
+		{"--permanent", "Delete permanently instead of Trash"},
 		{"--json", "Output machine-readable JSON"},
 	}
 	for _, f := range flags {
-		fmt.Fprintf(&b, "  %s  %s\n", sizeStyle.Render(fmt.Sprintf("%-22s", f[0])), descStyle.Render(f[1]))
+		fmt.Fprintf(&b, "  %s  %s\n", sizeStyle.Render(fmt.Sprintf("%-20s", f[0])), descStyle.Render(f[1]))
 	}
 
-	b.WriteString("\n" + calloutInfoStyle.Render(strings.Join([]string{
+	b.WriteString("\n" + calloutInfoStyle.Width(innerW).Render(strings.Join([]string{
 		"In a terminal without --yes/--dry-run/--json, clean & uninstall open an interactive TUI.",
 		"Removed files are moved to Trash by default. Custom rules: ~/.config/clean-agents/rules/*.yaml",
 	}, "\n")))
 
-	return renderFrame(versionBadgeStyle.Render(version), b.String())
+	return renderFrame(frameSpec{
+		badge: versionBadgeStyle.Render(version),
+		body:  b.String(),
+	})
 }
 
 // RenderList formats the `list` command output.
@@ -102,7 +91,10 @@ func RenderList(rules []rule.Rule) string {
 			fmt.Fprintf(&b, "  %-14s  %s\n", "", dimStyle.Render(r.Description))
 		}
 	}
-	return renderFrame(infoBadgeStyle.Render("LIST"), b.String())
+	return renderFrame(frameSpec{
+		badge: infoBadgeStyle.Render("LIST"),
+		body:  b.String(),
+	})
 }
 
 // RenderScan formats `scan` and `doctor` output.
@@ -112,7 +104,10 @@ func RenderScan(reports []scanner.AgentReport, repo *scanner.RepoReport, home st
 		badge = modeBadgeStyle.Render("DOCTOR")
 	}
 	if len(reports) == 0 && repo == nil {
-		return renderFrame(badge, dimStyle.Render("No installed agents or residual files detected."))
+		return renderFrame(frameSpec{
+			badge: badge,
+			body:  dimStyle.Render("No installed agents or residual files detected."),
+		})
 	}
 
 	var b strings.Builder
@@ -132,41 +127,34 @@ func RenderScan(reports []scanner.AgentReport, repo *scanner.RepoReport, home st
 		}
 		b.WriteString(header + "\n")
 
-		if len(rep.Packages) > 0 {
-			for _, p := range rep.Packages {
-				tag := ""
-				if p.Legacy {
-					tag = dimStyle.Render(" [legacy]")
-				}
-				detail := strings.Join(p.Uninstall, " ")
-				if p.Location != "" {
-					detail = shortenHome(p.Location, home)
-				}
-				fmt.Fprintf(&b, "  %s  %s %s%s\n",
-					pkgBadge.Render(fmt.Sprintf("[%-9s]", p.Manager)),
-					boldStyle.Render(p.Name),
-					dimStyle.Render("→ "+detail),
-					tag,
-				)
+		for _, p := range rep.Packages {
+			tag := ""
+			if p.Legacy {
+				tag = dimStyle.Render(" [legacy]")
 			}
+			detail := strings.Join(p.Uninstall, " ")
+			if p.Location != "" {
+				detail = shortenHome(p.Location, home)
+			}
+			fmt.Fprintf(&b, "  %s %9s  %s %s%s\n",
+				formatPkgTag(p.Manager),
+				dimStyle.Render("-"),
+				boldStyle.Render(p.Name),
+				dimStyle.Render("→ "+detail),
+				tag,
+			)
 		}
-		if len(rep.Paths) > 0 {
-			for _, p := range rep.Paths {
-				tag := ""
-				if p.Legacy {
-					tag = dimStyle.Render(" [legacy]")
-				}
-				displayPath := shortenHome(p.Path, home)
-				if p.IsDir && !strings.HasSuffix(displayPath, "/") {
-					displayPath += "/"
-				}
-				fmt.Fprintf(&b, "  %s %s  %s%s\n",
-					formatTier(p.Tier),
-					sizeStyle.Render(fmt.Sprintf("%9s", formatBytes(p.Size))),
-					displayPath,
-					tag,
-				)
+		for _, p := range rep.Paths {
+			tag := ""
+			if p.Legacy {
+				tag = dimStyle.Render(" [legacy]")
 			}
+			fmt.Fprintf(&b, "  %s %s  %s%s\n",
+				formatTierTag(p.Tier),
+				sizeStyle.Render(fmt.Sprintf("%9s", formatBytes(p.Size))),
+				formatDisplayPath(p, home),
+				tag,
+			)
 		}
 		if len(rep.ShellHits) > 0 {
 			b.WriteString("  " + dimStyle.Render("Shell RC (read-only):") + "\n")
@@ -191,18 +179,21 @@ func RenderScan(reports []scanner.AgentReport, repo *scanner.RepoReport, home st
 		}
 		b.WriteString(sectionStyle.Render("Repository: "+shortenHome(repo.RepoPath, home)) + "\n")
 		for _, wt := range repo.StaleWorktrees {
-			fmt.Fprintf(&b, "  %s  %s\n", warnStyle.Render("[worktree ]"), shortenHome(wt, home))
+			fmt.Fprintf(&b, "  %s  %s\n", renderTag("worktree", tagWarnStyle), shortenHome(wt, home))
 		}
 		for _, f := range repo.TempArtifacts {
-			fmt.Fprintf(&b, "  %s  %s\n", cacheBadge.Render("[temp     ]"), shortenHome(f, home))
+			fmt.Fprintf(&b, "  %s  %s\n", renderTag("temp", tagCacheStyle), shortenHome(f, home))
 		}
 		for _, f := range repo.ProtectedFiles {
-			fmt.Fprintf(&b, "  %s  %s\n", dimStyle.Render("[protected]"), shortenHome(f, home))
+			fmt.Fprintf(&b, "  %s  %s\n", renderTag("protected", tagMutedStyle), shortenHome(f, home))
 		}
 	}
 
 	b.WriteString("\n" + summaryBarStyle.Render(fmt.Sprintf("Total residual disk usage: %s", formatBytes(grandTotal))))
-	return renderFrame(badge, b.String())
+	return renderFrame(frameSpec{
+		badge: badge,
+		body:  b.String(),
+	})
 }
 
 // RenderResults formats clean/uninstall execution or dry-run results in the shared visual style.
@@ -231,16 +222,16 @@ func RenderResults(results []cleaner.Result, home string) string {
 			var statusBadge string
 			switch a.Status {
 			case "ok":
-				statusBadge = okBadgeStyle.Render("✓ ok     ")
+				statusBadge = statusOKStyle.Render("✓ ok     ")
 				okCount++
 			case "planned":
-				statusBadge = planBadgeStyle.Render("○ planned")
+				statusBadge = statusPlanStyle.Render("○ planned")
 				planCount++
 			case "skipped":
-				statusBadge = skipBadgeStyle.Render("– skipped")
+				statusBadge = statusSkipStyle.Render("– skipped")
 				skipCount++
 			default:
-				statusBadge = errBadgeStyle.Render("✗ error  ")
+				statusBadge = statusErrStyle.Render("✗ error  ")
 				errCount++
 				hasErr = true
 			}
@@ -267,7 +258,10 @@ func RenderResults(results []cleaner.Result, home string) string {
 	b.WriteString("\n")
 	if isDryRun {
 		b.WriteString(summaryBarStyle.Render(fmt.Sprintf("Planned: %d action(s)  ·  %s to free", planCount, formatBytes(totalFreed))))
-		return renderFrame(dryBadgeStyle.Render("DRY-RUN"), b.String())
+		return renderFrame(frameSpec{
+			badge: warnBadgeStyle.Render("DRY-RUN"),
+			body:  b.String(),
+		})
 	}
 
 	var parts []string
@@ -283,8 +277,14 @@ func RenderResults(results []cleaner.Result, home string) string {
 	summary := fmt.Sprintf("Done: %s  ·  %s freed", strings.Join(parts, ", "), formatBytes(totalFreed))
 	if hasErr {
 		b.WriteString(warnStyle.Render(summary))
-		return renderFrame(calloutWarnStyle.UnsetBorderLeft().UnsetPaddingLeft().Bold(true).Foreground(lipgloss.Color("#FFFFFF")).Background(colorAmber).Padding(0, 1).Render("DONE WITH ERRORS"), b.String())
+		return renderFrame(frameSpec{
+			badge: warnBadgeStyle.Render("DONE WITH ERRORS"),
+			body:  b.String(),
+		})
 	}
 	b.WriteString(summaryBarStyle.Render(summary))
-	return renderFrame(doneBadgeStyle.Render("DONE"), b.String())
+	return renderFrame(frameSpec{
+		badge: doneBadgeStyle.Render("DONE"),
+		body:  b.String(),
+	})
 }
