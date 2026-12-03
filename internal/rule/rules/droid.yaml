@@ -1,0 +1,37 @@
+id: droid
+name: Factory Droid
+aliases:
+  - factory-droid
+  - factory
+description: Factory AI Droid terminal coding agent
+packages:
+  - manager: npm
+    name: droid
+  - manager: pnpm
+    name: droid
+  - manager: bun
+    name: droid
+  - manager: binary
+    name: "~/.local/bin/droid"
+  - manager: binary
+    name: "/usr/local/bin/droid"
+paths:
+  - path: "~/.factory/logs"
+    tier: cache
+  - path: "~/.factory/cache"
+    tier: cache
+  - path: "~/.cache/factory"
+    tier: cache
+  - path: "~/.factory/sessions"
+    tier: data
+  - path: "~/.factory/history"
+    tier: data
+  - path: "~/.factory/settings.json"
+    tier: config
+  - path: "~/.factory"
+    tier: config
+shell_patterns:
+  - "FACTORY_API_KEY"
+  - ".factory"
+process_names:
+  - droid
