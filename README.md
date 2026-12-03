@@ -38,6 +38,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `openhands` | OpenHands | `opendevin`, `openhands-cli` | OpenHands AI software development agent CLI (formerly OpenDevin) |
 | `orca`        | Orca               | `orca-ide`, `orca-dev`                    | [Orca](https://orca.dev/) Agent Development Environment |
 | `pi` | Pi | `pi-coding-agent`, `pi-cli` | Pi terminal coding agent (incl. legacy `@mariozechner/pi-coding-agent`) |
+| `plandex` | Plandex | `plandex-cli` | Plandex open-source terminal AI coding engine |
 | `qwen-code` | Qwen Code | `qwen`, `qwen-cli` | Alibaba Qwen Code terminal coding agent |
 | `vibe` | Mistral Vibe | `mistral-vibe`, `vibe-cli` | Mistral AI Vibe terminal coding agent |
 | `windsurf`    | Windsurf           | `codeium`, `codeium-windsurf`             | Windsurf (formerly Codeium) AI IDE                      |
