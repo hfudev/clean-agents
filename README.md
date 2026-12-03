@@ -21,6 +21,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `amp` | Amp | `ampcode`, `sourcegraph-amp` | Sourcegraph Amp CLI coding agent (incl. legacy `@sourcegraph/amp`) |
 | `auggie` | Auggie | `augment`, `augment-cli` | Augment Code Auggie CLI coding agent |
 | `claude-code` | Claude Code        | `claude`, `cc`                            | Anthropic Claude Code CLI agent                         |
+| `cline` | Cline CLI | `cline-cli` | Cline autonomous coding agent CLI |
 | `codex`       | OpenAI Codex CLI   | `openai-codex`, `codex-cli`               | OpenAI Codex terminal coding agent                      |
 | `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` | GitHub Copilot CLI (incl. legacy `gh-copilot`)          |
 | `crush` | Crush | `charm-crush`, `crush-cli` | Charmbracelet Crush terminal AI coding agent |
