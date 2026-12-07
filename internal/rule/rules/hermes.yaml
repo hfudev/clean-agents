@@ -1,0 +1,165 @@
+id: hermes
+name: Hermes Agent
+aliases:
+  - hermes-agent
+  - hermes-desktop
+  - nous-hermes
+description: Nous Research Hermes Agent CLI and Desktop application (hermes-agent.nousresearch.com)
+packages:
+  - manager: app
+    name: "/Applications/Hermes.app"
+  - manager: app
+    name: "~/Applications/Hermes.app"
+  - manager: binary
+    name: "~/.local/bin/hermes"
+  - manager: binary
+    name: "~/.local/bin/hermes-acp"
+  - manager: binary
+    name: "~/.local/bin/hermes-agent"
+  - manager: binary
+    name: "/usr/local/bin/hermes"
+  - manager: binary
+    name: "/usr/local/bin/hermes-acp"
+  - manager: binary
+    name: "/usr/local/bin/hermes-agent"
+paths:
+  - path: "~/.cache/hermes"
+    tier: cache
+  - path: "~/.hermes/cache"
+    tier: cache
+  - path: "~/.hermes/audio_cache"
+    tier: cache
+  - path: "~/.hermes/image_cache"
+    tier: cache
+  - path: "~/.hermes/bootstrap-cache"
+    tier: cache
+  - path: "~/.hermes/logs"
+    tier: cache
+  - path: "~/.hermes/telemetry"
+    tier: cache
+  - path: "~/.hermes/plugin-update-checks"
+    tier: cache
+  - path: "~/.hermes/source-checks"
+    tier: cache
+  - path: "~/Library/Caches/com.nousresearch.hermes*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Hermes"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/com.nousresearch.hermes*.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/WebKit/com.nousresearch.hermes*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/HTTPStorages/com.nousresearch.hermes*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Hermes/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Hermes/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Hermes/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Hermes/GPUPersistentCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Hermes/DawnGraphiteCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Hermes/DawnWebGPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Hermes/GraphiteDawnCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/.config/Hermes/Cache"
+    tier: cache
+    os: [linux]
+  - path: "~/.config/Hermes/Code Cache"
+    tier: cache
+    os: [linux]
+  - path: "~/.config/Hermes/GPUCache"
+    tier: cache
+    os: [linux]
+  - path: "~/.hermes/hermes-agent"
+    tier: data
+  - path: "~/.hermes/installs"
+    tier: data
+  - path: "~/.hermes/runtime"
+    tier: data
+  - path: "~/.hermes/runtimes"
+    tier: data
+  - path: "~/.hermes/sessions"
+    tier: data
+  - path: "~/.hermes/state.db*"
+    tier: data
+  - path: "~/.hermes/shared-state.db*"
+    tier: data
+  - path: "~/.hermes/kanban.db*"
+    tier: data
+  - path: "~/.hermes/projects.db*"
+    tier: data
+  - path: "~/.hermes/state"
+    tier: data
+  - path: "~/.hermes/state-snapshots"
+    tier: data
+  - path: "~/.hermes/terminal-sessions"
+    tier: data
+  - path: "~/.hermes/browser-profile"
+    tier: data
+  - path: "~/.hermes/sandboxes"
+    tier: data
+  - path: "~/.hermes/hermes-setup"
+    tier: data
+  - path: "~/.local/share/hermes"
+    tier: data
+  - path: "~/.local/state/hermes"
+    tier: data
+  - path: "~/Library/Application Support/Hermes"
+    tier: data
+    os: [darwin]
+  - path: "~/Library/Application Support/Nous Research"
+    tier: data
+    os: [darwin]
+  - path: "~/.local/share/applications/com.nousresearch.hermes*.desktop"
+    tier: data
+    os: [linux]
+  - path: "~/.local/share/applications/Hermes.desktop"
+    tier: data
+    os: [linux]
+  - path: "~/.local/share/icons/hicolor/*/apps/hermes.png"
+    tier: data
+    os: [linux]
+  - path: "~/.hermes"
+    tier: config
+  - path: "~/Library/Preferences/com.nousresearch.hermes*.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/Library/LaunchAgents/ai.hermes.gateway*.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/Library/LaunchAgents/io.nousresearch.hermes-agent.gateway*.plist"
+    tier: config
+    os: [darwin]
+    legacy: true
+    note: legacy gateway LaunchAgent label
+  - path: "~/.config/Hermes"
+    tier: config
+    os: [linux]
+  - path: "~/.config/systemd/user/hermes-gateway*.service"
+    tier: config
+    os: [linux]
+shell_patterns:
+  - "HERMES_HOME"
+  - "hermes-agent"
+  - ".hermes"
+process_names:
+  - Hermes
+  - hermes
+  - hermes-agent
+  - hermes-acp

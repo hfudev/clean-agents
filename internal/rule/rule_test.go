@@ -42,6 +42,11 @@ func TestLoadAllAndFind(t *testing.T) {
 	if !ok || herdrRule.ID != "herdr" {
 		t.Fatalf("expected alias 'herdr-app' to resolve to 'herdr', got %v (%v)", herdrRule.ID, ok)
 	}
+
+	hermesRule, ok := rule.Find(rules, "hermes-agent")
+	if !ok || hermesRule.ID != "hermes" {
+		t.Fatalf("expected alias 'hermes-agent' to resolve to 'hermes', got %v (%v)", hermesRule.ID, ok)
+	}
 }
 
 func TestCustomRuleOverride(t *testing.T) {

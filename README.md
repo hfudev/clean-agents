@@ -34,7 +34,8 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `droid` | Factory Droid | `factory-droid`, `factory` | Factory AI Droid terminal coding agent |
 | `gemini-cli`  | Gemini CLI         | `gemini`, `google-gemini-cli`             | Google Gemini CLI (incl. renamed/legacy packages)       |
 | `goose` | Goose | `block-goose`, `goose-cli` | Block Goose open-source AI coding agent CLI and desktop app |
-| `herdr`       | Herdr              | `herdr-app`, `herdr-dev`                  | [Herdr](https://herdr.dev/) terminal agent workspace    |
+| `herdr`       | Herdr              | `herdr-app`, `herdr-dev`, `herdr-core`    | [Herdr](https://herdr.dev/) terminal agent workspace    |
+| `hermes`      | Hermes Agent       | `hermes-agent`, `hermes-desktop`, `nous-hermes` | [Hermes Agent](https://hermes-agent.nousresearch.com/) CLI and Desktop app |
 | `kilocode` | Kilo Code CLI | `kilo`, `kilo-cli` | Kilo Code terminal coding agent CLI |
 | `kimi-cli` | Kimi Code CLI | `kimi`, `kimi-code` | Moonshot AI Kimi Code CLI agent (incl. legacy `kimi-cli`) |
 | `kiro` | Kiro | `kiro-ide`, `aws-kiro` | AWS Kiro AI IDE |

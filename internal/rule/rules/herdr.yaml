@@ -3,6 +3,7 @@ name: Herdr
 aliases:
   - herdr-app
   - herdr-dev
+  - herdr-core
 description: Herdr terminal runtime and workspace manager for AI coding agents (herdr.dev)
 packages:
   - manager: brew
@@ -13,12 +14,24 @@ packages:
     name: herdr
   - manager: app
     name: "/Applications/Herdr.app"
+  - manager: app
+    name: "~/Applications/Herdr.app"
   - manager: binary
     name: "~/.local/bin/herdr"
   - manager: binary
     name: "/usr/local/bin/herdr"
+  - manager: binary
+    name: "~/.local/bin/herdr-app"
+  - manager: binary
+    name: "~/.local/bin/herdr-core"
+  - manager: binary
+    name: "/usr/local/bin/herdr-core"
+  - manager: binary
+    name: "~/.local/bin/hc"
 paths:
   - path: "~/.cache/herdr"
+    tier: cache
+  - path: "~/.cache/herdr-core"
     tier: cache
   - path: "~/.config/herdr-app/telemetry"
     tier: cache
@@ -35,8 +48,21 @@ paths:
     os: [darwin]
   - path: "~/.local/state/herdr"
     tier: data
+  - path: "~/.local/state/herdr-core"
+    tier: data
   - path: "~/.local/share/herdr"
     tier: data
+  - path: "~/.local/share/herdr-core"
+    tier: data
+  - path: "~/.local/share/herdr-app"
+    tier: data
+    os: [linux]
+  - path: "~/.local/share/applications/herdr-app.desktop"
+    tier: data
+    os: [linux]
+  - path: "~/.local/share/icons/hicolor/scalable/apps/herdr-app.svg"
+    tier: data
+    os: [linux]
   - path: "~/.config/herdr/sessions"
     tier: data
   - path: "~/.config/herdr/session-snapshots"
@@ -49,6 +75,8 @@ paths:
     tier: config
   - path: "~/.config/herdr-app"
     tier: config
+  - path: "~/.config/herdr-core"
+    tier: config
   - path: "~/.herdr"
     tier: config
   - path: "~/Library/Preferences/dev.herdr.app.plist"
@@ -60,3 +88,4 @@ process_names:
   - herdr
   - Herdr
   - herdr-app
+  - herdr-core

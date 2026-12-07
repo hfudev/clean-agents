@@ -7,8 +7,12 @@ description: Orca Agent Development Environment (orca.dev)
 packages:
   - manager: brew-cask
     name: stablyai/orca/orca
+  - manager: brew-cask
+    name: stablyai/orca/orca@rc
   - manager: app
     name: "/Applications/Orca.app"
+  - manager: app
+    name: "~/Applications/Orca.app"
   - manager: binary
     name: "~/.local/bin/orca"
   - manager: binary
@@ -66,6 +70,9 @@ paths:
   - path: "~/.cache/orca"
     tier: cache
     os: [linux]
+  - path: "~/.cache/orca-updater"
+    tier: cache
+    os: [linux]
   - path: "~/.config/orca/Cache"
     tier: cache
     os: [linux]
@@ -84,6 +91,9 @@ paths:
   - path: "~/.config/orca"
     tier: config
     os: [linux]
+  - path: "~/orca"
+    tier: data
+    note: Orca default workspaces directory
   - path: "~/.orca"
     tier: config
 shell_patterns:
