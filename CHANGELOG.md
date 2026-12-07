@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.0 (2026-12-07)
+
+### Feat
+
+- **rules**: add Hermes rule and complete Orca/Herdr uninstall coverage
+
 ## v0.3.0 (2026-12-03)
 
 ### Feat
