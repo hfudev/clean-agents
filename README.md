@@ -48,6 +48,7 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `plandex` | Plandex | `plandex-cli` | Plandex open-source terminal AI coding engine |
 | `qoder` | Qoder | `qoder-ide`, `qoderwork` | Alibaba Qoder AI IDE and QoderWork companion |
 | `qwen-code` | Qwen Code | `qwen`, `qwen-cli` | Alibaba Qwen Code terminal coding agent |
+| `rex` | Rex | `rex-app`, `superlogical-rex`, `rex-terminal` | [Rex](https://www.superlogical.com/rex) persistent terminal multiplexer and AI agent workspace |
 | `superset` | Superset | `superset-sh`, `paradev` | Superset (Paradev) parallel AI coding agent workspace manager |
 | `trae` | Trae | `trae-ide`, `trae-cn` | ByteDance Trae AI IDE (international and China editions) |
 | `vibe` | Mistral Vibe | `mistral-vibe`, `vibe-cli` | Mistral AI Vibe terminal coding agent |
