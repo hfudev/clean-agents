@@ -3,6 +3,7 @@ package rule_test
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/hfudev/clean-agents/internal/rule"
@@ -46,6 +47,53 @@ func TestLoadAllAndFind(t *testing.T) {
 	hermesRule, ok := rule.Find(rules, "hermes-agent")
 	if !ok || hermesRule.ID != "hermes" {
 		t.Fatalf("expected alias 'hermes-agent' to resolve to 'hermes', got %v (%v)", hermesRule.ID, ok)
+	}
+
+	rexRule, ok := rule.Find(rules, "rex-app")
+	if !ok || rexRule.ID != "rex" {
+		t.Fatalf("expected alias 'rex-app' to resolve to 'rex', got %v (%v)", rexRule.ID, ok)
+	}
+}
+
+func TestRexRule(t *testing.T) {
+	rules, err := rule.LoadAll("")
+	if err != nil {
+		t.Fatalf("LoadAll failed: %v", err)
+	}
+
+	var rexRule rule.Rule
+	for _, query := range []string{"rex", "rex-app", "superlogical-rex", "rex-terminal"} {
+		r, ok := rule.Find(rules, query)
+		if !ok || r.ID != "rex" {
+			t.Fatalf("expected %q to resolve to 'rex', got %q (%v)", query, r.ID, ok)
+		}
+		rexRule = r
+	}
+
+	pkgs := make(map[string]bool, len(rexRule.Packages))
+	for _, p := range rexRule.Packages {
+		pkgs[p.Manager+":"+p.Name] = true
+	}
+	for _, want := range []string{"brew-cask:rex-app", "brew-cask:rex-app@snapshot", "app:/Applications/Rex.app"} {
+		if !pkgs[want] {
+			t.Errorf("expected rex packages to include %q", want)
+		}
+	}
+	if pkgs["brew:rex"] {
+		t.Errorf("rex rule must not include unrelated Homebrew formula brew:rex")
+	}
+
+	home := "/Users/alice"
+	for _, ps := range rexRule.Paths {
+		switch ps.Tier {
+		case rule.TierCache, rule.TierData, rule.TierConfig:
+		default:
+			t.Errorf("invalid tier %q for path %q", ps.Tier, ps.Path)
+		}
+		expanded := rule.ExpandPath(strings.ReplaceAll(ps.Path, "*", "sample"), home)
+		if err := rule.ValidateSafePath(expanded, home); err != nil {
+			t.Errorf("path %q (expanded %q) failed ValidateSafePath: %v", ps.Path, expanded, err)
+		}
 	}
 }
 

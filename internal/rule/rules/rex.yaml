@@ -1,0 +1,90 @@
+id: rex
+name: Rex
+aliases:
+  - rex-app
+  - superlogical-rex
+  - rex-terminal
+description: Superlogical Rex persistent terminal multiplexer and AI agent workspace (superlogical.com/rex)
+packages:
+  - manager: brew-cask
+    name: rex-app
+  - manager: brew-cask
+    name: rex-app@snapshot
+  - manager: app
+    name: "/Applications/Rex.app"
+  - manager: app
+    name: "~/Applications/Rex.app"
+  - manager: binary
+    name: "~/.local/bin/rex"
+  - manager: binary
+    name: "~/.local/bin/rex-open"
+  - manager: binary
+    name: "~/.local/bin/rex-net-tailscale"
+  - manager: binary
+    name: "~/.local/bin/rex-net-pair"
+  - manager: binary
+    name: "/usr/local/bin/rex"
+  - manager: binary
+    name: "/usr/local/bin/rex-open"
+  - manager: binary
+    name: "/usr/local/bin/rex-net-tailscale"
+  - manager: binary
+    name: "/usr/local/bin/rex-net-pair"
+paths:
+  - path: "~/Library/Caches/com.superlogical.rex*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/HTTPStorages/com.superlogical.rex*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/com.superlogical.rex*.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/WebKit/com.superlogical.rex*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Rex"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/rex/servers/*.log"
+    tier: cache
+    os: [darwin]
+  - path: "~/.cache/rex"
+    tier: cache
+  - path: "~/Library/Application Support/com.superlogical.rex"
+    tier: data
+    os: [darwin]
+  - path: "~/Library/Application Support/rex"
+    tier: data
+    os: [darwin]
+  - path: "~/.local/state/rex"
+    tier: data
+  - path: "~/.local/share/rex"
+    tier: data
+  - path: "~/.config/rex"
+    tier: config
+  - path: "~/Library/Preferences/com.superlogical.rex*.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/Library/LaunchAgents/com.superlogical.rex*.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.config/systemd/user/rex.service"
+    tier: config
+    os: [linux]
+  - path: "~/.config/systemd/user/rex.socket"
+    tier: config
+    os: [linux]
+shell_patterns:
+  - "REX_CONFIG"
+  - "REX_RUNTIME_DIR"
+  - "REX_HOST"
+  - "rex-open"
+  - "/Applications/Rex.app"
+  - "com.superlogical.rex"
+process_names:
+  - Rex
+  - rex
+  - rex-net-tailscale
+  - rex-net-pair
+  - rex-login
