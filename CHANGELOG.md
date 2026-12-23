@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0 (2026-12-23)
+
+### Feat
+
+- **rules**: add built-in rule for Rex
+
 ## v0.4.0 (2026-12-07)
 
 ### Feat
