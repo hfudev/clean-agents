@@ -1,0 +1,211 @@
+id: grok-build
+name: Grok Build
+aliases:
+  - grok-build-app
+  - grok-build-cli
+  - grok
+  - cursor
+  - cursor-ide
+  - cursor-agent
+  - cursor-cli
+description: Grok Build (formerly Cursor) AI IDE and CLI agent
+packages:
+  - manager: brew-cask
+    name: grok-build-app
+  - manager: brew-cask
+    name: grok-build
+  - manager: brew-cask
+    name: cursor
+    legacy: true
+    note: legacy Homebrew cask renamed to grok-build-app
+  - manager: brew-cask
+    name: cursor-cli
+    note: Cursor standalone CLI cask
+  - manager: npm
+    name: "@xai-official/grok"
+  - manager: pnpm
+    name: "@xai-official/grok"
+  - manager: bun
+    name: "@xai-official/grok"
+  - manager: app
+    name: "/Applications/Grok Build.app"
+  - manager: app
+    name: "~/Applications/Grok Build.app"
+  - manager: app
+    name: "/Applications/Cursor.app"
+    legacy: true
+    note: legacy Cursor app bundle renamed to Grok Build.app
+  - manager: app
+    name: "~/Applications/Cursor.app"
+    legacy: true
+    note: legacy Cursor user app bundle
+  - manager: binary
+    name: "~/.grok/bin/agent-host"
+  - manager: binary
+    name: "~/.grok/bin/grok"
+  - manager: binary
+    name: "~/.grok/bin/agent"
+  - manager: binary
+    name: "~/.grok/bin/gork"
+  - manager: binary
+    name: "~/.local/bin/agent-host"
+  - manager: binary
+    name: "~/.local/bin/grok"
+  - manager: binary
+    name: "~/.local/bin/cursor-agent"
+  - manager: binary
+    name: "/usr/local/bin/grok-build"
+  - manager: binary
+    name: "/usr/local/bin/cursor"
+paths:
+  - path: "~/Library/Caches/com.todesktop.230313mzl4w4u92*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Caches/cursor-compile-cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Caches/Cursor"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/HTTPStorages/com.todesktop.230313mzl4w4u92*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/Cursor"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Logs/CursorAgent"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Saved Application State/com.todesktop.230313mzl4w4u92.savedState"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Caches/cursor-updater"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.todesktop.230313mzl4w4u92.sfl*"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/CachedData"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/CachedExtensionVSIXs"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/Code Cache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/Crashpad"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/DawnGraphiteCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/DawnWebGPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/GPUCache"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/logs"
+    tier: cache
+    os: [darwin]
+  - path: "~/Library/Application Support/Cursor/sentry"
+    tier: cache
+    os: [darwin]
+  - path: "~/.cache/Cursor"
+    tier: cache
+    os: [linux]
+  - path: "~/.grok/logs"
+    tier: cache
+  - path: "~/.grok/debug"
+    tier: cache
+  - path: "~/.grok/memtrace"
+    tier: cache
+  - path: "~/.grok/runtime"
+    tier: cache
+    note: unpacked runtime cache regenerated on launch
+  - path: "~/.grok/agent-host-daemon/daemon.log"
+    tier: cache
+  - path: "~/Library/Application Support/Cursor"
+    tier: data
+    os: [darwin]
+  - path: "~/.local/share/Cursor"
+    tier: data
+    os: [linux]
+  - path: "~/.local/share/cursor-agent"
+    tier: data
+  - path: "~/.cursor-tutor"
+    tier: data
+  - path: "~/.grok/sessions"
+    tier: data
+  - path: "~/.grok/agent-host-daemon"
+    tier: data
+  - path: "~/.grok/agent-host"
+    tier: data
+  - path: "~/.grok/build-desktop"
+    tier: data
+  - path: "~/.grok/downloads"
+    tier: data
+    note: downloaded agent-host/grok binaries symlinked from ~/.grok/bin
+  - path: "~/.grok/docs"
+    tier: data
+  - path: "~/.grok/completions"
+    tier: data
+  - path: "~/.config/fish/completions/grok.fish"
+    tier: data
+  - path: "~/.config/fish/completions/gork.fish"
+    tier: data
+  - path: "~/Library/Preferences/com.todesktop.230313mzl4w4u92.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/Library/Preferences/ByHost/com.todesktop.230313mzl4w4u92.ShipIt.*.plist"
+    tier: config
+    os: [darwin]
+  - path: "~/.config/Cursor"
+    tier: config
+    os: [linux]
+  - path: "~/.config/cursor-agent"
+    tier: config
+  - path: "~/.cursor"
+    tier: config
+  - path: "~/.grok/config.toml"
+    tier: config
+  - path: "~/.grok/auth.json"
+    tier: config
+  - path: "~/.grok/managed_config.toml"
+    tier: config
+  - path: "~/.grok/requirements.toml"
+    tier: config
+  - path: "~/.grok/memory-v2"
+    tier: config
+  - path: "~/.grok/skills"
+    tier: config
+  - path: "~/.grok/plugins"
+    tier: config
+  - path: "~/.grok/installed-plugins"
+    tier: config
+  - path: "~/.grok/agents"
+    tier: config
+  - path: "~/.grok"
+    tier: config
+shell_patterns:
+  - ".grok/bin"
+  - ".grok/completions"
+  - "GROK_HOME"
+  - "GROK_CHANNEL"
+  - "GROK_DEPLOYMENT_KEY"
+  - "grok-build"
+  - "/Applications/Grok Build.app"
+  - "agent-host"
+  - "cursor-agent"
+  - "CURSOR_CONFIG_DIR"
+  - "/Applications/Cursor.app"
+process_names:
+  - Cursor
+  - cursor-agent
+  - grok
+  - agent-host
+  - grok-build
