@@ -30,10 +30,10 @@ A lightweight Go CLI & interactive TUI for uninstalling AI coding agents **packa
 | `continue` | Continue CLI | `cn`, `continue-cli` | Continue.dev terminal coding agent CLI and `~/.continue` config |
 | `copilot-cli` | GitHub Copilot CLI | `copilot`, `github-copilot`, `gh-copilot` | GitHub Copilot CLI (incl. legacy `gh-copilot`)          |
 | `crush` | Crush | `charm-crush`, `crush-cli` | Charmbracelet Crush terminal AI coding agent |
-| `cursor`      | Cursor             | `cursor-ide`, `cursor-agent`              | Cursor AI IDE and CLI agent                             |
 | `droid` | Factory Droid | `factory-droid`, `factory` | Factory AI Droid terminal coding agent |
 | `gemini-cli`  | Gemini CLI         | `gemini`, `google-gemini-cli`             | Google Gemini CLI (incl. renamed/legacy packages)       |
 | `goose` | Goose | `block-goose`, `goose-cli` | Block Goose open-source AI coding agent CLI and desktop app |
+| `grok-build` | Grok Build | `grok-build-app`, `grok-build-cli`, `grok`, `cursor`, `cursor-ide`, `cursor-agent`, `cursor-cli` | Grok Build (formerly Cursor) AI IDE and CLI agent |
 | `herdr`       | Herdr              | `herdr-app`, `herdr-dev`, `herdr-core`    | [Herdr](https://herdr.dev/) terminal agent workspace    |
 | `hermes`      | Hermes Agent       | `hermes-agent`, `hermes-desktop`, `nous-hermes` | [Hermes Agent](https://hermes-agent.nousresearch.com/) CLI and Desktop app |
 | `kilocode` | Kilo Code CLI | `kilo`, `kilo-cli` | Kilo Code terminal coding agent CLI |

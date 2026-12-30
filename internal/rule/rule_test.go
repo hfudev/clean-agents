@@ -53,6 +53,11 @@ func TestLoadAllAndFind(t *testing.T) {
 	if !ok || rexRule.ID != "rex" {
 		t.Fatalf("expected alias 'rex-app' to resolve to 'rex', got %v (%v)", rexRule.ID, ok)
 	}
+
+	grokBuildRule, ok := rule.Find(rules, "cursor")
+	if !ok || grokBuildRule.ID != "grok-build" {
+		t.Fatalf("expected alias 'cursor' to resolve to 'grok-build', got %v (%v)", grokBuildRule.ID, ok)
+	}
 }
 
 func TestRexRule(t *testing.T) {
@@ -93,6 +98,136 @@ func TestRexRule(t *testing.T) {
 		expanded := rule.ExpandPath(strings.ReplaceAll(ps.Path, "*", "sample"), home)
 		if err := rule.ValidateSafePath(expanded, home); err != nil {
 			t.Errorf("path %q (expanded %q) failed ValidateSafePath: %v", ps.Path, expanded, err)
+		}
+	}
+}
+
+func TestGrokBuildRule(t *testing.T) {
+	rules, err := rule.LoadAll("")
+	if err != nil {
+		t.Fatalf("LoadAll failed: %v", err)
+	}
+
+	var gbRule rule.Rule
+	for _, query := range []string{"grok-build", "grok-build-app", "grok-build-cli", "grok", "cursor", "cursor-ide", "cursor-agent", "cursor-cli"} {
+		r, ok := rule.Find(rules, query)
+		if !ok || r.ID != "grok-build" {
+			t.Fatalf("expected %q to resolve to 'grok-build', got %q (%v)", query, r.ID, ok)
+		}
+		gbRule = r
+	}
+
+	pkgs := make(map[string]rule.PackageSpec, len(gbRule.Packages))
+	for _, p := range gbRule.Packages {
+		pkgs[p.Manager+":"+p.Name] = p
+	}
+	wantPkgs := map[string]bool{
+		"brew-cask:grok-build-app":          false,
+		"brew-cask:grok-build":              false,
+		"brew-cask:cursor":                  true,
+		"brew-cask:cursor-cli":              false,
+		"npm:@xai-official/grok":            false,
+		"pnpm:@xai-official/grok":           false,
+		"bun:@xai-official/grok":            false,
+		"app:/Applications/Grok Build.app":  false,
+		"app:~/Applications/Grok Build.app": false,
+		"app:/Applications/Cursor.app":      true,
+		"app:~/Applications/Cursor.app":     true,
+		"binary:~/.grok/bin/agent-host":     false,
+		"binary:~/.grok/bin/grok":           false,
+		"binary:~/.grok/bin/agent":          false,
+		"binary:~/.grok/bin/gork":           false,
+		"binary:~/.local/bin/agent-host":    false,
+		"binary:~/.local/bin/grok":          false,
+		"binary:~/.local/bin/cursor-agent":  false,
+		"binary:/usr/local/bin/grok-build":  false,
+		"binary:/usr/local/bin/cursor":      false,
+	}
+	for key, wantLegacy := range wantPkgs {
+		spec, ok := pkgs[key]
+		if !ok {
+			t.Errorf("expected grok-build packages to include %q", key)
+			continue
+		}
+		if spec.Legacy != wantLegacy {
+			t.Errorf("package %q legacy = %v, want %v", key, spec.Legacy, wantLegacy)
+		}
+	}
+
+	for _, forbidden := range []string{
+		"brew:grok",
+		"brew-cask:grok-bot",
+		"npm:cursor-cli",
+		"npm:@vibe-kit/grok-cli",
+		"binary:~/.local/bin/agent",
+		"binary:/usr/local/bin/agent",
+		"binary:~/.local/bin/gork",
+	} {
+		if _, exists := pkgs[forbidden]; exists {
+			t.Errorf("grok-build rule must not include colliding package %q", forbidden)
+		}
+	}
+
+	home := "/Users/alice"
+	sawDownloads := false
+	sawBundleCache := false
+	for _, ps := range gbRule.Paths {
+		switch ps.Tier {
+		case rule.TierCache, rule.TierData, rule.TierConfig:
+		default:
+			t.Errorf("invalid tier %q for path %q", ps.Tier, ps.Path)
+		}
+		expanded := rule.ExpandPath(strings.ReplaceAll(ps.Path, "*", "sample"), home)
+		if err := rule.ValidateSafePath(expanded, home); err != nil {
+			t.Errorf("path %q (expanded %q) failed ValidateSafePath: %v", ps.Path, expanded, err)
+		}
+		if ps.Path == "~/.grok/downloads" {
+			sawDownloads = true
+			if ps.Tier != rule.TierData {
+				t.Errorf("expected ~/.grok/downloads to have tier %q, got %q", rule.TierData, ps.Tier)
+			}
+		}
+		if ps.Path == "~/Library/Caches/com.todesktop.230313mzl4w4u92*" {
+			sawBundleCache = true
+		}
+		if ps.Path == "~/Library/Saved Application State/todesktop.com.ToDesktop-Installer.savedState" {
+			t.Errorf("grok-build rule must not include shared ToDesktop installer saved state")
+		}
+	}
+	if !sawDownloads {
+		t.Errorf("expected grok-build paths to include ~/.grok/downloads")
+	}
+	if !sawBundleCache {
+		t.Errorf("expected grok-build paths to include ~/Library/Caches/com.todesktop.230313mzl4w4u92*")
+	}
+}
+
+func TestRuleIDAndAliasUniqueness(t *testing.T) {
+	rules, err := rule.LoadAll("")
+	if err != nil {
+		t.Fatalf("LoadAll failed: %v", err)
+	}
+
+	seen := make(map[string]string)
+	for _, r := range rules {
+		idKey := strings.ToLower(strings.TrimSpace(r.ID))
+		if idKey == "" {
+			t.Fatalf("rule %q has empty id", r.Name)
+		}
+		if prev, exists := seen[idKey]; exists {
+			t.Fatalf("duplicate rule key %q shared by %q and %q", idKey, prev, r.ID)
+		}
+		seen[idKey] = r.ID
+
+		for _, alias := range r.Aliases {
+			key := strings.ToLower(strings.TrimSpace(alias))
+			if key == "" {
+				t.Fatalf("rule %q has empty alias", r.ID)
+			}
+			if prev, exists := seen[key]; exists {
+				t.Fatalf("duplicate alias %q shared by %q and %q", key, prev, r.ID)
+			}
+			seen[key] = r.ID
 		}
 	}
 }
